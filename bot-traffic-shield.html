@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Traffic Shield Pro – Advanced Bot Detection, Traffic Control &amp; AI Crawl Intelligence | WP Satkhira</title>
+  <meta name="description" content="Bot Traffic Shield Pro gives WordPress sites intelligent protection against AI crawlers, scrapers, and automated traffic. Behavioral bot scoring, rate limiting, fake bot verification, and edge protection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3758F9;
+      --primary-dark: #1B44C8;
+      --primary-light: #EEF2FF;
+      --secondary: #13C296;
+      --secondary-dark: #0EA882;
+      --secondary-light: #E8FBF6;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --rose: #EF4444;
+      --rose-light: #FEE2E2;
+      --purple: #8B5CF6;
+      --purple-light: #F3E8FF;
+      --black: #111928;
+      --dark: #1F2A37;
+      --dark-2: #374151;
+      --dark-3: #4B5563;
+      --dark-4: #6B7280;
+      --dark-5: #9CA3AF;
+      --body: #4B5563;
+      --body-secondary: #6B7280;
+      --stroke: #E5E7EB;
+      --stroke-light: #F3F4F6;
+      --gray-1: #F9FAFB;
+      --gray-2: #F3F4F6;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 20px -2px rgba(17, 25, 40, 0.06), 0 2px 6px -1px rgba(17, 25, 40, 0.04);
+      --shadow-card-hover: 0 16px 32px -4px rgba(55, 88, 249, 0.12), 0 6px 12px -2px rgba(17, 25, 40, 0.05);
+      --shadow-pricing: 0 20px 45px -10px rgba(55, 88, 249, 0.15), 0 8px 16px -4px rgba(17, 25, 40, 0.06);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--body);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== SVG ICONS ========== */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stroke);
+      transition: var(--transition);
+    }
+    .header.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(55, 88, 249, 0.2);
+    }
+    .logo-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      background: var(--primary);
+      color: white;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark-2);
+    }
+    .nav a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(55, 88, 249, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(55, 88, 249, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(19, 194, 150, 0.25);
+    }
+    .btn-secondary:hover {
+      background: var(--secondary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(19, 194, 150, 0.35);
+    }
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .btn-white:hover {
+      background: var(--gray-1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .btn-lg { padding: 15px 32px; font-size: 1.05rem; }
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      padding: 150px 0 90px;
+      background: linear-gradient(180deg, #F0F4FF 0%, #FAFBFD 60%, #ffffff 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -100px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(55, 88, 249, 0.12) 0%, rgba(55,88,249,0.02) 60%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(19, 194, 150, 0.1) 0%, rgba(19,194,150,0.02) 60%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: white;
+      border: 1px solid rgba(55, 88, 249, 0.2);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary) 0%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--body);
+      margin-bottom: 32px;
+      max-width: 540px;
+      line-height: 1.65;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--stroke);
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.2;
+    }
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--body-secondary);
+      font-weight: 500;
+    }
+
+    /* Live Bot Card in Hero */
+    .hero-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-pricing);
+      padding: 26px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      border: 1px solid var(--stroke);
+      position: relative;
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--stroke);
+      margin-bottom: 18px;
+    }
+    .hero-card-title {
+      font-weight: 700;
+      color: var(--black);
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--secondary-light);
+      color: var(--secondary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 50px;
+    }
+    .status-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 50%;
+    }
+
+    /* Behavioral Detection Live Widget */
+    .score-meter {
+      background: var(--gray-1);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .score-meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .score-badge-high {
+      background: var(--rose-light);
+      color: var(--rose);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .score-bar-bg {
+      height: 8px;
+      background: var(--stroke);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .score-bar-fill {
+      width: 94%;
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B 0%, #EF4444 100%);
+      border-radius: 4px;
+    }
+    .score-meter-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--body-secondary);
+    }
+
+    .blocked-list { display: flex; flex-direction: column; gap: 10px; }
+    .blocked-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--gray-1);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--dark-2);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+    .blocked-item:hover {
+      background: white;
+      border-color: var(--stroke);
+      box-shadow: var(--shadow-sm);
+    }
+    .blocked-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .blocked-icon.red { background: var(--rose-light); color: var(--rose); }
+    .blocked-icon.blue { background: var(--primary-light); color: var(--primary); }
+    .blocked-icon.purple { background: var(--purple-light); color: var(--purple); }
+    .blocked-icon.amber { background: var(--amber-light); color: var(--amber); }
+    .blocked-icon.green { background: var(--secondary-light); color: var(--secondary); }
+    .blocked-meta { flex: 1; min-width: 0; }
+    .blocked-meta strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--black);
+      font-size: 0.88rem;
+    }
+    .blocked-meta span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--body-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .blocked-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+    .badge-block { color: var(--rose); background: var(--rose-light); }
+    .badge-ratelimit { color: var(--amber); background: var(--amber-light); }
+    .badge-verify { color: var(--secondary-dark); background: var(--secondary-light); }
+    .badge-fake { color: #DC2626; background: #FEE2E2; }
+
+    /* ========== BANNER & TRUST BAR ========== */
+    .trust-bar {
+      padding: 35px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .trust-text h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+    .trust-text p {
+      font-size: 0.8rem;
+      color: var(--body-secondary);
+      line-height: 1.35;
+    }
+
+    /* ========== SECTION COMMON ========== */
+    section { padding: 90px 0; }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 55px;
+    }
+    .section-header .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-header p {
+      font-size: 1.08rem;
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    /* ========== PARADIGM BANNER ========== */
+    .paradigm-banner {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border-radius: var(--radius-xl);
+      padding: 40px 48px;
+      color: white;
+      margin: 0 0 60px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      border: 1px solid #334155;
+    }
+    .paradigm-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .paradigm-box {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .paradigm-box.pro {
+      background: rgba(55, 88, 249, 0.15);
+      border-color: rgba(55, 88, 249, 0.4);
+    }
+    .paradigm-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .paradigm-box.pro .paradigm-tag { color: #60A5FA; }
+    .paradigm-quote {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #F8FAFC;
+    }
+    .paradigm-arrow {
+      font-size: 1.8rem;
+      color: #64748B;
+      text-align: center;
+    }
+
+    /* ========== CORE FREE FEATURES ========== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: left;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(55, 88, 249, 0.3);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .feature-icon-box.green { background: var(--secondary-light); color: var(--secondary); }
+    .feature-icon-box.purple { background: var(--purple-light); color: var(--purple); }
+    .feature-icon-box.amber { background: var(--amber-light); color: var(--amber); }
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: var(--gray-2);
+      color: var(--dark-3);
+      border-radius: 4px;
+    }
+    .feature-tag.new { background: var(--secondary-light); color: var(--secondary-dark); }
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--body);
+      line-height: 1.6;
+    }
+
+    /* ========== PRO MODULES GRID (16 SPEC PILLARS) ========== */
+    .pro-section {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border-top: 1px solid var(--stroke);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .pro-card {
+      display: flex;
+      gap: 20px;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .pro-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
+    }
+    .pro-icon-box {
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(55, 88, 249, 0.25);
+    }
+    .pro-card-content { flex: 1; }
+    .pro-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pro-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .pro-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .pro-card p {
+      font-size: 0.92rem;
+      color: var(--body);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .pro-card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pro-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--gray-1);
+      border: 1px solid var(--stroke);
+      color: var(--dark-2);
+      border-radius: 50px;
+    }
+
+    /* ========== SCREENSHOTS SHOWCASE ========== */
+    .screenshots-section {
+      background: #FFFFFF;
+    }
+    .screenshots-container {
+      background: var(--gray-1);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .screenshot-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--stroke);
+      scrollbar-width: thin;
+    }
+    .screenshot-tab-btn {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark-3);
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .screenshot-tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(55, 88, 249, 0.25);
+    }
+    .screenshot-display {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow-card);
+    }
+    .screenshot-view {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .screenshot-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screenshot-img-wrapper {
+      position: relative;
+      background: #0F172A;
+      cursor: zoom-in;
+    }
+    .screenshot-img-wrapper img {
+      width: 100%;
+      height: auto;
+      max-height: 560px;
+      object-fit: cover;
+      object-position: top;
+      margin: 0 auto;
+    }
+    .screenshot-caption {
+      padding: 18px 24px;
+      background: white;
+      border-top: 1px solid var(--stroke);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .screenshot-caption h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .screenshot-caption p {
+      font-size: 0.88rem;
+      color: var(--body);
+      max-width: 650px;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 2000;
+      padding: 40px 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-content {
+      max-width: 1100px;
+      max-height: 90vh;
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      background: white;
+    }
+    .lightbox-content img {
+      max-height: 85vh;
+      object-fit: contain;
+      width: 100%;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: var(--rose); }
+
+    /* ========== HOW IT WORKS ========== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(55, 88, 249, 0.15);
+    }
+    .step:hover .step-num {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.08);
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    /* ========== PRICING ========== */
+    .pricing-section {
+      background: var(--gray-1);
+      border-top: 1px solid var(--stroke);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .pricing-toggle {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .toggle-wrapper {
+      display: inline-flex;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 50px;
+      padding: 6px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toggle-btn {
+      padding: 10px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark-3);
+      border-radius: 50px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .toggle-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(55, 88, 249, 0.3);
+    }
+    .toggle-btn .save-badge {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      background: var(--secondary);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(19, 194, 150, 0.4);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-pricing);
+    }
+    .price-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary), var(--shadow-pricing);
+    }
+    .price-card.popular::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: 16px;
+      right: -32px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 40px;
+      transform: rotate(45deg);
+    }
+    .price-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .price-sites {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .trial-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--secondary-light);
+      color: var(--secondary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+      border: 1px solid rgba(19, 194, 150, 0.25);
+    }
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .price-amount .currency {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark-2);
+    }
+    .price-amount .value {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .price-amount .period {
+      font-size: 0.9rem;
+      color: var(--body-secondary);
+      font-weight: 500;
+    }
+    .price-billing-note {
+      font-size: 0.78rem;
+      color: var(--body-secondary);
+      font-weight: 500;
+      margin-bottom: 16px;
+      min-height: 20px;
+      line-height: 1.35;
+    }
+    .price-desc {
+      font-size: 0.85rem;
+      color: var(--body);
+      margin-bottom: 20px;
+      min-height: 38px;
+      line-height: 1.45;
+    }
+    .price-features {
+      flex: 1;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--stroke);
+      padding-top: 20px;
+    }
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--dark-2);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .price-features li .chk {
+      color: var(--secondary);
+      font-weight: 800;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+    .price-features li.disabled {
+      color: var(--dark-5);
+      text-decoration: line-through;
+    }
+    .price-features li.disabled .chk {
+      color: var(--dark-5);
+    }
+    .price-card .btn { width: 100%; }
+
+    /* ========== COMPREHENSIVE COMPARISON TABLE ========== */
+    .comparison-section {
+      background: var(--white);
+    }
+    .comparison-wrapper {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      background: white;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--stroke);
+      font-size: 0.93rem;
+    }
+    .comparison-table thead th {
+      background: #0F172A;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 20px 24px;
+    }
+    .comparison-table thead th:first-child { width: 48%; }
+    .comparison-table thead th:nth-child(2) { width: 26%; }
+    .comparison-table thead th:nth-child(3) { width: 26%; background: var(--primary); }
+    .comparison-table .category-header td {
+      background: var(--gray-1);
+      font-weight: 800;
+      color: var(--black);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-top: 1px solid var(--stroke);
+    }
+    .comparison-table tbody tr:hover td { background: #FAFBFD; }
+    .feature-name {
+      font-weight: 600;
+      color: var(--black);
+      display: block;
+    }
+    .feature-sub {
+      font-size: 0.8rem;
+      color: var(--body-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+    .check { color: var(--secondary-dark); font-weight: 700; }
+    .cross { color: #9CA3AF; font-weight: 600; }
+    .badge-pill-table {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* ========== AUTHENTIC REVIEWS FROM WP.ORG ========== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-card);
+      transform: translateY(-4px);
+      border-color: rgba(55, 88, 249, 0.3);
+    }
+    .stars {
+      color: #FBBF24;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .testimonial-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .testimonial-card p {
+      font-size: 0.93rem;
+      color: var(--dark-2);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--stroke);
+      padding-top: 14px;
+    }
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .author-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--black);
+    }
+    .author-info span {
+      font-size: 0.78rem;
+      color: var(--body-secondary);
+    }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.active {
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(55, 88, 249, 0.08);
+    }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--black);
+      text-align: left;
+      transition: var(--transition);
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gray-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--primary);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .faq-item.active .faq-icon {
+      background: var(--primary);
+      color: white;
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 380px;
+      padding: 0 24px 22px;
+    }
+    .faq-answer p {
+      font-size: 0.95rem;
+      color: var(--body);
+      line-height: 1.7;
+    }
+
+    /* ========== CTA ========== */
+    .cta-section { padding: 90px 0; }
+    .cta-box {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 50%, #0F172A 100%);
+      border-radius: 28px;
+      padding: 68px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(19, 194, 150, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+      position: relative;
+      letter-spacing: -0.02em;
+    }
+    .cta-box p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 36px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 70px 0 32px;
+      border-top: 1px solid #1E293B;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { color: white; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+      color: #94A3B8;
+    }
+    .footer-col h4 {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #94A3B8;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+    .footer-bottom a:hover { color: white; }
+
+    /* ========== ANIMATIONS ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .pro-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .paradigm-grid { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+      .paradigm-arrow { transform: rotate(90deg); margin: 6px 0; }
+    }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-toggle { display: flex; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 48px 20px; }
+      .header-inner { height: 72px; }
+      .hero { padding: 120px 0 60px; }
+      .comparison-table { font-size: 0.82rem; }
+      .comparison-table th, .comparison-table td { padding: 12px 14px; }
+      .screenshot-caption { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid var(--stroke);
+      padding: 24px 20px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-weight: 600;
+      color: var(--dark);
+      padding: 8px 0;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="assets/images/icon-128x128.png" srcset="assets/images/icon-256x256.png 2x" alt="Bot Traffic Shield" class="logo-img" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/icon-256x256.png?rev=3384323';" />
+        <span>Bot Traffic Shield</span>
+      </a>
+      <nav class="nav">
+        <a href="#features">Free Core</a>
+        <a href="#pro">Pro Intelligence</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#comparison">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav-actions">
+         <a href="#pricing" class="btn btn-primary btn-sm" style="color:#fff">Buy Now</a>
+        </div>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">Free Core Features</a>
+      <a href="#pro">Pro Intelligence</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#comparison">Free vs Pro Compare</a>
+      <a href="#pricing">Pricing Plans</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener" class="btn btn-outline" style="text-align:center;">Download Free Version</a>
+      <a href="#pricing" class="btn btn-primary" style="text-align:center;">Get Bot Traffic Shield Pro</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content fade-up">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            ⭐ 5.0/5.0 on WordPress.org • 700+ Active Sites
+          </div>
+          <h1>Stop AI Bots &amp; Bad Scrapers from <span>Stealing Your Content</span></h1>
+          <p>
+            Bot Traffic Shield Pro is the complete bot detection, traffic control, and AI crawl intelligence platform for WordPress. Move beyond simple User-Agent matching to behavioral bot scoring, multi-tier rate limiting, fake search bot verification, and edge defense.
+          </p>
+          <div class="hero-ctas">
+            <a href="#pricing" class="btn btn-primary btn-lg">Get Bot Traffic Shield Pro</a>
+            <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Free on WordPress.org</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>5.0 ★</strong>
+              <span>100% 5-Star Reviews</span>
+            </div>
+            <div class="stat-item">
+              <strong>700+</strong>
+              <span>Active Installations</span>
+            </div>
+            <div class="stat-item">
+              <strong>0 SEO Risk</strong>
+              <span>Google &amp; Bing Whitelisted</span>
+            </div>
+            <div class="stat-item">
+              <strong>&lt; 1ms</strong>
+              <span>Ultra-fast PHP core</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Behavioral Bot Intelligence
+              </span>
+              <span class="status-pill">Live Protection</span>
+            </div>
+
+            <!-- Bot Score Preview -->
+            <div class="score-meter">
+              <div class="score-meter-header">
+                <span>Unknown Visitor Analysis</span>
+                <span class="score-badge-high">Bot Score: 94 / 100</span>
+              </div>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill"></div>
+              </div>
+              <div class="score-meter-footer">
+                <span>Classification: Highly Automated</span>
+                <span>Confidence: High</span>
+              </div>
+            </div>
+
+            <!-- Live Blocked List -->
+            <div class="blocked-list">
+              <div class="blocked-item">
+                <div class="blocked-icon red">🤖</div>
+                <div class="blocked-meta">
+                  <strong>GPTBot <span style="font-size:0.75rem;color:#64748B;">(OpenAI)</span></strong>
+                  <span>Blocked via AI Rule • Content scraper</span>
+                </div>
+                <span class="blocked-badge badge-block">403 FORBIDDEN</span>
+              </div>
+
+              <div class="blocked-item">
+                <div class="blocked-icon purple">🕵️</div>
+                <div class="blocked-meta">
+                  <strong>Fake Googlebot <span style="font-size:0.75rem;color:#DC2626;">(Spoofed IP)</span></strong>
+                  <span>Reverse DNS failed • Unverified Host</span>
+                </div>
+                <span class="blocked-badge badge-fake">FAKE BOT</span>
+              </div>
+
+              <div class="blocked-item">
+                <div class="blocked-icon amber">⚡</div>
+                <div class="blocked-meta">
+                  <strong>Aggressive Scraper <span style="font-size:0.75rem;color:#D97706;">(180 req/min)</span></strong>
+                  <span>Rate limit threshold exceeded</span>
+                </div>
+                <span class="blocked-badge badge-ratelimit">429 THROTTLED</span>
+              </div>
+
+              <div class="blocked-item">
+                <div class="blocked-icon green">🔍</div>
+                <div class="blocked-meta">
+                  <strong>Googlebot <span style="font-size:0.75rem;color:#10B981;">(googlebot.com)</span></strong>
+                  <span>Forward/Reverse DNS Confirmed</span>
+                </div>
+                <span class="blocked-badge badge-verify">VERIFIED REAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          <div class="trust-text">
+            <h4>SEO-Safe by Default</h4>
+            <p>Google, Bing &amp; Yahoo stay protected so rankings never drop</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div class="trust-text">
+            <h4>Sub-Millisecond Speed</h4>
+            <p>Executes at priority 1 with zero frontend performance overhead</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <div class="trust-text">
+            <h4>100% GDPR &amp; Private</h4>
+            <p>All data and logs stay locally on your own WordPress server</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🌐</div>
+          <div class="trust-text">
+            <h4>Edge &amp; Cache Friendly</h4>
+            <p>Seamlessly integrates with Cloudflare, LiteSpeed, Nginx &amp; Caches</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Features Section -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Free Core Engine</span>
+        <h2>Rock-Solid Free Foundation on WordPress.org</h2>
+        <p>Bot Traffic Shield comes with powerful out-of-the-box features trusted by over 700+ websites worldwide, with zero lock-in and zero bloat.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Real-Time Bot Blocking</h3>
+          <p>Instantly detects and stops known AI crawlers before pages load, returning clean HTTP 403 Forbidden with proper no-cache directives.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box green">🛡️</div>
+          <h3>Core SEO Whitelist</h3>
+          <p>Core search engines (Google, Bing, Yahoo) are permanently whitelisted with no admin toggle, making it impossible to break SEO rankings by accident.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box purple">🎛️</div>
+          <h3>Granular AI Toggles</h3>
+          <p>Individual on/off switches for 15+ AI providers (OpenAI, Anthropic, Google-Extended, Meta, Apple, Perplexity, ByteDance, Common Crawl, etc.).</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box amber">🌏</div>
+          <h3>Regional Search Rules <span class="feature-tag new">NEW v1.0.6</span></h3>
+          <p>Control regional and specialized search engines (Baidu, Yandex, DuckDuckGo, SEO crawlers). Block non-relevant regional traffic with full safety prompts.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box">📊</div>
+          <h3>Chart.js Analytics</h3>
+          <p>Built-in interactive line trends and doughnut charts with 7, 14, and 30-day filters. Summary KPI cards for total blocks, today's blocks, and top scrapers.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box green">📝</div>
+          <h3>Dual robots.txt Sync</h3>
+          <p>Generates real-time Disallow rules for blocked AI bots and explicit Allow rules for search engines, protecting against both polite and rogue crawlers.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box purple">📤</div>
+          <h3>Paginated Logs &amp; CSV</h3>
+          <p>Browse through historical blocks with IP, bot identifier, User-Agent, and timestamps. One-click filtered CSV exports with Excel UTF-8 BOM encoding.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box amber">🔧</div>
+          <h3>Custom Blocklist &amp; Admin Bar</h3>
+          <p>Add custom User-Agent strings line by line, manage master on/off status, and monitor live "Blocked Today" counts directly in the WP admin topbar.</p>
+        </div>
+
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box">🚀</div>
+          <h3>O(1) Lean Performance</h3>
+          <p>Zero external API calls on frontend, automatic 60-day stats pruning, local Chart.js, and instant lookups that preserve your server resources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pro Section -->
+  <section id="pro" class="pro-section">
+    <div class="container">
+
+      <!-- Product Direction Banner -->
+      <div class="paradigm-banner fade-up">
+        <div class="paradigm-grid">
+          <div class="paradigm-box">
+            <div class="paradigm-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Free Version Question
+            </div>
+            <div class="paradigm-quote">“Which known AI bots should I block by User-Agent?”</div>
+          </div>
+          <div class="paradigm-arrow">➔</div>
+          <div class="paradigm-box pro">
+            <div class="paradigm-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              Bot Traffic Shield Pro Paradigm
+            </div>
+            <div class="paradigm-quote">“Who is crawling my site, how are they behaving, and what should I do about them?”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header fade-up">
+        <span class="eyebrow">Enterprise Intelligence</span>
+        <h2>Bot Traffic Shield Pro Features</h2>
+        <p>Designed from the ground up for publishers, WooCommerce stores, digital agencies, and high-traffic sites needing intelligent automated traffic control.</p>
+      </div>
+
+      <div class="pro-grid">
+        <!-- Feature 1: Smart Behavioral Bot Detection -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🧠</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Smart Behavioral Bot Detection</h3>
+              <span class="pro-pill">PRO HERO</span>
+            </div>
+            <p>Move beyond easily spoofed User-Agents. Analyzes request frequency, burst velocity, missing browser headers (Accept-Language, Referer), cookie behavior, and sequential crawl paths to produce a 0–100 Bot Score with confidence levels.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">0–100 Bot Score</span>
+              <span class="pro-chip">Header Heuristics</span>
+              <span class="pro-chip">Confidence Levels</span>
+              <span class="pro-chip">Explainable Reasons</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Unknown Bot Discovery -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🔎</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Unknown Bot Discovery</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Surfaces automated crawlers and rogue scrapers that aren't on any public blocklist yet. See their request velocity, pages crawled, and crawl interval with 1-click actions: Block, Allow, or Create Custom Rule.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Zero-Day Discovery</span>
+              <span class="pro-chip">Crawl Interval</span>
+              <span class="pro-chip">1-Click Block/Allow</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: Multi-Tier Rate Limiting -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">⏱️</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Multi-Tier Rate Limiting</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Don't just choose between Allow and Block. Slow down aggressive crawlers with requests-per-minute, requests-per-hour, and burst limits. Escalates progressively: JS challenge, HTTP 429 throttling with Retry-After, and temporary bans.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Req/Min &amp; Req/Hour</span>
+              <span class="pro-chip">HTTP 429 Retry-After</span>
+              <span class="pro-chip">Burst Cooldown</span>
+              <span class="pro-chip">Score-Aware Rules</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 4: IP Management & Expiring Bans -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🌐</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">IP Management &amp; Expiring Bans</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Comprehensive IPv4/IPv6 access lists with automatic expiration: 10 minutes, 1 hour, 24 hours, 7 days, or permanent bans. Track per-IP Bot Scores, 404 error spikes, unique paths crawled, and operator notes.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Auto Expiry Bans</span>
+              <span class="pro-chip">IPv4 &amp; IPv6</span>
+              <span class="pro-chip">Crawl Path History</span>
+              <span class="pro-chip">Inline Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 5: Fake Search Bot Detection -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🛡️</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Fake Search Engine Bot Detection</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Malicious bots easily pretend to be Googlebot or Bingbot by forging User-Agent headers. Pro runs reverse and forward DNS verification on claimed search bots, exposing and blocking impostors while awarding Verified Badges to real ones.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Reverse DNS Check</span>
+              <span class="pro-chip">Forward DNS Verify</span>
+              <span class="pro-chip">Verified Badges</span>
+              <span class="pro-chip">Catch Impostors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 6: AI Content Protection Policies -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">📑</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">AI Content Policies &amp; Presets</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Categorize AI bots by purpose: Training Bots (GPTBot, CCBot), AI Search Engines (Perplexity), AI Assistants, and Autonomous Agents. Apply 1-click policy profiles: Strict Protection, Balanced, or AI-Friendly.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Purpose-Based Rules</span>
+              <span class="pro-chip">Strict Preset</span>
+              <span class="pro-chip">Balanced Preset</span>
+              <span class="pro-chip">AI-Friendly Preset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 7: Path-Based Rules & Visual Builder -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🔀</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Visual Rule Builder &amp; Path Rules</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Protect sensitive areas like <code>/docs/*</code>, <code>/pricing/*</code>, or <code>/premium-content/*</code> while letting search crawlers index <code>/blog/*</code>. Build rules visually using bot scores, country codes, request rate, and HTTP methods.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Path Wildcards</span>
+              <span class="pro-chip">Multi-Condition Logic</span>
+              <span class="pro-chip">Targeted Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 8: Bot Challenges & Turnstile -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🧩</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Bot Challenges &amp; Turnstile</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Never block real human visitors. When Bot Score is inconclusive (e.g. 70–85), issue a transparent background JavaScript check, browser cookie challenge, or Cloudflare Turnstile verification before taking action.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">JS Challenge</span>
+              <span class="pro-chip">Cloudflare Turnstile</span>
+              <span class="pro-chip">Zero Human Friction</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 9: Advanced Analytics & Heatmaps -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">📈</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Advanced Analytics &amp; Heatmaps</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Full-spectrum traffic visualization: Human vs Known Bots vs AI Crawlers vs Suspicious Traffic. Hourly activity heatmaps reveal scraping schedules, URL targeting shows what bots want, and bandwidth savings are calculated.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Hourly Heatmap</span>
+              <span class="pro-chip">URL Target Insights</span>
+              <span class="pro-chip">Country Breakdown</span>
+              <span class="pro-chip">Bandwidth Prevented</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 10: Multi-Channel Alerts & Spike Detection -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🔔</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Spike Detection &amp; Instant Alerts</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Detect unusual traffic spikes against rolling 7-day hourly baselines. Get notified instantly via Email, Slack, Discord, Telegram, or JSON Webhooks when scrapers surge or new unknown crawlers hit your content.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Slack &amp; Discord</span>
+              <span class="pro-chip">Telegram &amp; Webhooks</span>
+              <span class="pro-chip">Rolling Baseline</span>
+              <span class="pro-chip">Spike Triggers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 11: robots.txt Compliance Monitor -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">📜</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">robots.txt Compliance Monitoring</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Compare declared policy with observed crawler behavior in real time. Flag rogue crawlers that ignore Disallow directives and convert violations into hard 403 blocks with one click.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Policy Comparison</span>
+              <span class="pro-chip">Violation Flagging</span>
+              <span class="pro-chip">Auto-Block Rogues</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 12: Safe / Learning Mode -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🎓</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Safe / Learning Mode</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Observe your website's traffic for 7 days without blocking anything. Review automated traffic patterns, suspicious IPs, and newly discovered crawlers, then roll out tailored protection rules in one click with safe rollback.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Passive Auditing</span>
+              <span class="pro-chip">Auto Recommendation</span>
+              <span class="pro-chip">1-Click Rollout</span>
+              <span class="pro-chip">Safe Rollback</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 13: WooCommerce & API Protection -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">🛒</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">WooCommerce &amp; REST API Shield</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Dedicated protection modules stopping automated competitors from scraping WooCommerce prices, product stocks, catalog data, and abusing checkout coupons. Guards <code>/wp-json/</code> and throttles XML-RPC abuse.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Price Scraping Defense</span>
+              <span class="pro-chip">REST API Shield</span>
+              <span class="pro-chip">XML-RPC Limiting</span>
+              <span class="pro-chip">Feed Crawl Throttle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 14: Edge & Server Integrations -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">☁️</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Cloudflare Edge &amp; Web Server Rules</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Push your bot rules and blocked IPs directly to the Cloudflare Edge, stopping unwanted traffic before it even touches your server. Also generates validated Apache <code>.htaccess</code>, Nginx, and LiteSpeed rules.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Cloudflare Edge Sync</span>
+              <span class="pro-chip">.htaccess Generation</span>
+              <span class="pro-chip">LiteSpeed &amp; Nginx</span>
+              <span class="pro-chip">MU-Plugin Early Boot</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 15: Central Bot Intelligence Database -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">📡</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Central Bot Intelligence Feed</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Never wait for WordPress plugin releases to block brand-new AI crawlers. Pro automatically synchronizes with our central bot intelligence database for new signatures, categories, and detection heuristics.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Cloud Signatures</span>
+              <span class="pro-chip">Automated Sync</span>
+              <span class="pro-chip">Zero Maintenance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 16: Executive Reports & Agency Features -->
+        <div class="pro-card fade-up">
+          <div class="pro-icon-box">📑</div>
+          <div class="pro-card-content">
+            <div class="pro-card-header">
+              <h3 class="pro-card-title">Executive Reports &amp; White-Label</h3>
+              <span class="pro-pill">PRO</span>
+            </div>
+            <p>Generate scheduled monthly PDF and CSV reports for stakeholders or clients showing total crawlers blocked, top targeted articles, and bandwidth saved. White-label branding options available on Agency plans.</p>
+            <div class="pro-card-features">
+              <span class="pro-chip">Monthly PDF Reports</span>
+              <span class="pro-chip">Client Email Delivery</span>
+              <span class="pro-chip">White-Label Branding</span>
+              <span class="pro-chip">Multisite Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots Showcase -->
+  <section id="screenshots" class="screenshots-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Real Plugin Interface</span>
+        <h2>Experience the Clean, Modern Dashboard</h2>
+        <p>Built with native WordPress standards and Chart.js, Bot Traffic Shield provides a fluid, responsive admin experience with zero learning curve.</p>
+      </div>
+
+      <div class="screenshots-container fade-up">
+        <div class="screenshot-tabs">
+          <button class="screenshot-tab-btn active" data-target="screen-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            Analytics Dashboard
+          </button>
+          <button class="screenshot-tab-btn" data-target="screen-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+            AI Crawler Rules
+          </button>
+          <button class="screenshot-tab-btn" data-target="screen-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings &amp; Blocklist
+          </button>
+          <button class="screenshot-tab-btn" data-target="screen-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Activity Logs &amp; CSV
+          </button>
+          <button class="screenshot-tab-btn" data-target="screen-5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Admin Bar Widget
+          </button>
+        </div>
+
+        <div class="screenshot-display">
+          <!-- Screenshot 1 -->
+          <div class="screenshot-view active" id="screen-1">
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-1.png', 'Analytics Dashboard & Charts')">
+              <img src="assets/images/screenshot-1.png" alt="Interactive Analytics Dashboard" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-1.png';" />
+            </div>
+            <div class="screenshot-caption">
+              <div>
+                <h4>Interactive Analytics Dashboard &amp; Trend Charts</h4>
+                <p>Monitor blocked crawler traffic with interactive Chart.js line charts, breakdown doughnuts, and KPI summary cards (Total Blocks, Today's Blocks, Active Rules, Top Scraper).</p>
+              </div>
+              <span class="zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+
+          <!-- Screenshot 2 -->
+          <div class="screenshot-view" id="screen-2">
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-2.png', 'Granular AI Crawler Rules')">
+              <img src="assets/images/screenshot-2.png" alt="Granular AI Crawler Rules" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-2.png';" />
+            </div>
+            <div class="screenshot-caption">
+              <div>
+                <h4>Granular AI Crawler Rules Panel</h4>
+                <p>Toggle individual AI providers with a single click. Includes Select All / Deselect All bulk actions, provider descriptions, and exact User-Agent strings.</p>
+              </div>
+              <span class="zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+
+          <!-- Screenshot 3 -->
+          <div class="screenshot-view" id="screen-3">
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-3.png', 'General Settings & Custom Blocklist')">
+              <img src="assets/images/screenshot-3.png" alt="General Settings Page" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-3.png';" />
+            </div>
+            <div class="screenshot-caption">
+              <div>
+                <h4>General Settings, Master Switch &amp; Custom Blocklist</h4>
+                <p>Easily toggle the entire shield on/off, control logging status, and input custom User-Agent signatures one per line with immediate real-time enforcement.</p>
+              </div>
+              <span class="zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+
+          <!-- Screenshot 4 -->
+          <div class="screenshot-view" id="screen-4">
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-4.png', 'Activity Log & CSV Export')">
+              <img src="assets/images/screenshot-4.png" alt="Activity Log and CSV Export" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-4.png';" />
+            </div>
+            <div class="screenshot-caption">
+              <div>
+                <h4>Paginated Activity Logs &amp; CSV Export</h4>
+                <p>Search and inspect every intercepted bot attempt with full timestamps, bot names, IP addresses, and User-Agents. Export reports to CSV for spreadsheet analysis.</p>
+              </div>
+              <span class="zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+
+          <!-- Screenshot 5 -->
+          <div class="screenshot-view" id="screen-5">
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-5.png', 'Admin Bar Live Counter')">
+              <img src="assets/images/screenshot-5.png" alt="Admin Bar Widget" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-5.png';" />
+            </div>
+            <div class="screenshot-caption">
+              <div>
+                <h4>WordPress Admin Bar Quick Counter Widget</h4>
+                <p>Live "Blocked Today" counter in the top admin bar with instant jump links to Analytics, AI Rules, Activity Log, and Settings with zero overhead.</p>
+              </div>
+              <span class="zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img id="lightboxImg" src="" alt="Screenshot Full View" />
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <section style="background: var(--gray-1); border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke);">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Zero Setup Friction</span>
+        <h2>Active Protection in Under 60 Seconds</h2>
+        <p>No complicated API keys to create. No external DNS changes. Just install and your content is shielded.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-up">
+          <div class="step-num">1</div>
+          <h3>Install Free</h3>
+          <p>Search “Bot Traffic Shield” in WordPress Plugins or upload zip file.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">2</div>
+          <h3>Activate Shield</h3>
+          <p>Immediate 403 protection begins instantly with safe defaults.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">3</div>
+          <h3>Add Pro Addon</h3>
+          <p>Unlocks behavioral scoring, rate limiting, IP bans &amp; alerts.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">4</div>
+          <h3>Monitor &amp; Relax</h3>
+          <p>Watch traffic heatmaps, prevent scraping, and review insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro Comparison -->
+  <section id="comparison" class="comparison-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Feature Comparison</span>
+        <h2>Free vs Bot Traffic Shield Pro</h2>
+        <p>A transparent breakdown of what's included in the free WordPress.org plugin vs our premium platform.</p>
+      </div>
+
+      <div class="comparison-wrapper fade-up">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Features &amp; Capabilities</th>
+              <th>Free Version</th>
+              <th>Pro Edition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Category 1: Detection & Intelligence -->
+            <tr class="category-header">
+              <td colspan="3">1. Bot Detection &amp; Intelligence</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Known AI Crawler Blocking (User-Agent based)</span>
+                <span class="feature-sub">Blocks GPTBot, ClaudeBot, Bytespider, Perplexity, etc.</span>
+              </td>
+              <td><span class="check">✓ 15+ Groups</span></td>
+              <td><span class="check">✓ 50+ Providers + Cloud Sync</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Behavioral Bot Detection</span>
+                <span class="feature-sub">Detects automated bots that disguise their User-Agent</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Multi-Signal Engine</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Heuristic Bot Score (0–100)</span>
+                <span class="feature-sub">Velocity, header absence, cookie &amp; crawl patterns</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Yes (Human to Confirmed Bot)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Unknown Bot Discovery</span>
+                <span class="feature-sub">Identifies rogue crawlers not on any public blocklist</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Yes with 1-click mitigation</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">"Why Was This Blocked?" Explainability</span>
+                <span class="feature-sub">Audit trail of signals behind every automated action</span>
+              </td>
+              <td><span class="cross">Basic reason</span></td>
+              <td><span class="check">✓ Complete signal breakdown</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Central Bot Intelligence Feed</span>
+                <span class="feature-sub">New crawlers recognized without waiting for plugin updates</span>
+              </td>
+              <td><span class="cross">Static list</span></td>
+              <td><span class="check">✓ Automated Cloud Sync</span></td>
+            </tr>
+
+            <!-- Category 2: Traffic Control & Rate Limiting -->
+            <tr class="category-header">
+              <td colspan="3">2. Traffic Control &amp; Rate Limiting</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Enforcement Action Types</span>
+                <span class="feature-sub">Available responses to suspicious visitor requests</span>
+              </td>
+              <td><span class="check">Allow or Block</span></td>
+              <td><span class="check">Allow, Block, Rate Limit, Challenge</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Granular Rate Limiting</span>
+                <span class="feature-sub">Requests per min, per hour, burst limit &amp; cooldowns</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Multi-Tier Limits</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Progressive Escalation</span>
+                <span class="feature-sub">JS challenge → HTTP 429 Retry-After → Temporary Ban</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Automatic Progressive Steps</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Targeted Audience Controls</span>
+                <span class="feature-sub">Separate threshold rules for Bots, Anonymous &amp; Logged-in</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Independent audience switches</span></td>
+            </tr>
+
+            <!-- Category 3: Access & Search Engine Rules -->
+            <tr class="category-header">
+              <td colspan="3">3. Access &amp; Search Engine Rules</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Core Search Engine Whitelist (Google, Bing, Yahoo)</span>
+                <span class="feature-sub">Permanently protected so SEO can never break by mistake</span>
+              </td>
+              <td><span class="check">✓ Always Allowed</span></td>
+              <td><span class="check">✓ Always Allowed</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Regional Search Engine Controls</span>
+                <span class="feature-sub">Toggle Baidu, Yandex, DuckDuckGo, social crawlers</span>
+              </td>
+              <td><span class="check">✓ In v1.0.6</span></td>
+              <td><span class="check">✓ Advanced Controls</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Fake Search Bot Verification</span>
+                <span class="feature-sub">Reverse &amp; forward DNS verification to catch fake Googlebots</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Reverse/Forward DNS Engine</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">IP Management &amp; Timed Bans</span>
+                <span class="feature-sub">10 min, 1 hr, 24 hr, 7 days or permanent with auto-expiry</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ IPv4 &amp; IPv6 with Expiry</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">AI Crawler Purpose Presets</span>
+                <span class="feature-sub">Strict, Balanced, AI-Friendly one-click profiles</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ 1-Click Policy Presets</span></td>
+            </tr>
+
+            <!-- Category 4: Rules & Path Protection -->
+            <tr class="category-header">
+              <td colspan="3">4. Rules &amp; WordPress Specific Shielding</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Path-Based Crawl Rules</span>
+                <span class="feature-sub">e.g. Allow AI on /blog/*, block AI on /docs/* or /pricing/*</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Path Wildcard Engine</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Visual Condition Rule Builder</span>
+                <span class="feature-sub">Combine bot scores, country codes, paths, and rates</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Visual Rule Engine</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">WooCommerce Scraping Shield</span>
+                <span class="feature-sub">Protect products, pricing, stock, cart &amp; coupon abuse</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Dedicated WooCommerce Shield</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">REST API &amp; XML-RPC Protection</span>
+                <span class="feature-sub">Guard /wp-json/ endpoints and throttle XML-RPC abuse</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ API Endpoints Shield</span></td>
+            </tr>
+
+            <!-- Category 5: Challenges & Learning Mode -->
+            <tr class="category-header">
+              <td colspan="3">5. False-Positive Prevention</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Safe / Learning Mode</span>
+                <span class="feature-sub">7-day passive audit with 1-click recommended rules</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Passive Audit &amp; Safe Rollout</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Bot Challenges (JS &amp; Cookie)</span>
+                <span class="feature-sub">Transparent verification before issuing blocks</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Lightweight Browser Check</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Cloudflare Turnstile Integration</span>
+                <span class="feature-sub">Interactive challenges for suspicious visitors</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Turnstile &amp; CAPTCHA</span></td>
+            </tr>
+
+            <!-- Category 6: Analytics, Heatmaps & Reporting -->
+            <tr class="category-header">
+              <td colspan="3">6. Analytics, Heatmaps &amp; Reporting</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Analytics Timeframe</span>
+                <span class="feature-sub">Historical retention of blocked and traffic logs</span>
+              </td>
+              <td><span class="check">30 Days (60-day auto-prune)</span></td>
+              <td><span class="check">✓ 1 Year / Unlimited Retention</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Traffic Spectrum Analytics</span>
+                <span class="feature-sub">Human vs Known Bot vs AI Crawler vs Suspicious Traffic</span>
+              </td>
+              <td><span class="cross">Blocked bots only</span></td>
+              <td><span class="check">✓ Full Spectrum Breakdown</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Hourly Traffic Heatmaps</span>
+                <span class="feature-sub">Activity breakdown by hour and day of week</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Interactive Heatmap</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Most Targeted URLs &amp; Per-Bot Views</span>
+                <span class="feature-sub">Discover which content bots are crawling the most</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Deep URL Insights</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">robots.txt Compliance Monitor</span>
+                <span class="feature-sub">Compares declared Disallow policy with actual requests</span>
+              </td>
+              <td><span class="cross">Generates rules only</span></td>
+              <td><span class="check">✓ Real-time Violation Monitor</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Bandwidth Savings Estimator</span>
+                <span class="feature-sub">Calculates hosting bandwidth saved by stopping crawlers</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Bandwidth Prevention Metric</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Scheduled PDF &amp; Email Reports</span>
+                <span class="feature-sub">Automated monthly reports for clients and teams</span>
+              </td>
+              <td><span class="cross">Manual CSV only</span></td>
+              <td><span class="check">✓ Automated PDF &amp; Email Delivery</span></td>
+            </tr>
+
+            <!-- Category 7: Alerts & Edge Integrations -->
+            <tr class="category-header">
+              <td colspan="3">7. Alerts &amp; Edge Integrations</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Rolling Anomaly &amp; Spike Detection</span>
+                <span class="feature-sub">Alerts when traffic jumps unexpectedly against baseline</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Rolling 7-Day Baseline</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Multi-Channel Instant Notifications</span>
+                <span class="feature-sub">Dispatch to your preferred communications app</span>
+              </td>
+              <td><span class="cross">Admin bar only</span></td>
+              <td><span class="check">✓ Email, Slack, Discord, Telegram, Webhook</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Cloudflare Edge Rule Synchronization</span>
+                <span class="feature-sub">Block crawlers at the CDN edge before reaching server</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Cloudflare Edge Sync</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Web Server Rule Generation</span>
+                <span class="feature-sub">Apache .htaccess, LiteSpeed, Nginx &amp; MU-Plugin</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Validated Server Rule Engine</span></td>
+            </tr>
+
+            <!-- Category 8: Licensing & Support -->
+            <tr class="category-header">
+              <td colspan="3">8. Licensing &amp; Support</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Site License Options</span>
+                <span class="feature-sub">Scale from personal sites to agency client portfolios</span>
+              </td>
+              <td><span class="check">Single Site</span></td>
+              <td><span class="check">1, 5, 25 or Unlimited Sites</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">White-Label Client Mode</span>
+                <span class="feature-sub">Rebrand plugin name and author for agency clients</span>
+              </td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Agency &amp; Unlimited Plans</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-name">Customer Support</span>
+                <span class="feature-sub">Direct access to core engineering team</span>
+              </td>
+              <td><span class="check">Community Forum</span></td>
+              <td><span class="check">✓ Priority Email &amp; Ticket Support</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Investment</span>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Pick the plan that fits your website portfolio. All plans include all core Pro features, updates, and priority assistance.</p>
+      </div>
+
+      <div class="pricing-toggle fade-up">
+        <div class="toggle-wrapper">
+          <button class="toggle-btn" data-period="monthly">Monthly</button>
+          <button class="toggle-btn active" data-period="yearly">
+            Annual / Yearly
+            <span class="save-badge">Save up to 58%</span>
+          </button>
+          <button class="toggle-btn" data-period="onetime">Lifetime</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- 1 Site Starter (Plan ID: 71032) -->
+        <div class="price-card fade-up" data-plan="1" data-plan-id="71032" data-licenses="1">
+          <div class="price-name">Starter</div>
+          <div class="price-sites">1 Website License</div>
+          <div class="trial-pill">🎁 14-Day Free Trial</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="value" data-monthly="4.99" data-yearly="29.99" data-onetime="59.99">29.99</span>
+            <span class="period" data-period-monthly="/mo" data-period-yearly="/yr" data-period-onetime="one-time">/yr</span>
+          </div>
+          <div class="price-billing-note" data-note-monthly="Billed monthly • 14-day free trial" data-note-yearly="Billed annually at $29.99/yr ($2.50/mo) • Save 50%" data-note-onetime="One-time payment • Lifetime license &amp; updates">
+            Billed annually at $29.99/yr ($2.50/mo) • Save 50%
+          </div>
+          <p class="price-desc">Ideal for content creators, bloggers, and single business sites.</p>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> All Free Core features</li>
+            <li><span class="chk">✓</span> Behavioral Bot Detection (Bot Score)</li>
+            <li><span class="chk">✓</span> Multi-Tier Rate Limiting (429s)</li>
+            <li><span class="chk">✓</span> IP Management with Expiring Bans</li>
+            <li><span class="chk">✓</span> Fake Search Bot DNS Verification</li>
+            <li><span class="chk">✓</span> Unknown Bot Discovery Engine</li>
+            <li><span class="chk">✓</span> Email &amp; Webhook Alerts</li>
+            <li class="disabled"><span class="chk">–</span> Cloudflare Edge Sync</li>
+            <li class="disabled"><span class="chk">–</span> White-Label Agency Branding</li>
+          </ul>
+          <a href="https://checkout.freemius.com/mode/dialog/plugin/40970/plan/71032/?billing_cycle=annual&amp;trial=true&amp;licenses=1" target="_blank" rel="noopener" class="btn btn-outline btn-price-cta">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- 5 Sites Professional (Plan ID: 71174) -->
+        <div class="price-card popular fade-up" data-plan="5" data-plan-id="71174" data-licenses="5">
+          <div class="price-name">Professional</div>
+          <div class="price-sites">5 Website Licenses</div>
+          <div class="trial-pill">🎁 14-Day Free Trial</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="value" data-monthly="9.99" data-yearly="59.99" data-onetime="99.99">59.99</span>
+            <span class="period" data-period-monthly="/mo" data-period-yearly="/yr" data-period-onetime="one-time">/yr</span>
+          </div>
+          <div class="price-billing-note" data-note-monthly="Billed monthly • 14-day free trial" data-note-yearly="Billed annually at $59.99/yr ($5.00/mo) • Save 50%" data-note-onetime="One-time payment • Lifetime license &amp; updates">
+            Billed annually at $59.99/yr ($5.00/mo) • Save 50%
+          </div>
+          <p class="price-desc">The ideal solution for growing publishers, businesses &amp; freelancers.</p>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> <strong>Everything in Starter</strong></li>
+            <li><span class="chk">✓</span> <strong>5 site licenses</strong></li>
+            <li><span class="chk">✓</span> Path-Based Rules &amp; Visual Builder</li>
+            <li><span class="chk">✓</span> WooCommerce &amp; API Scraping Shield</li>
+            <li><span class="chk">✓</span> Slack, Discord &amp; Telegram Alerts</li>
+            <li><span class="chk">✓</span> Traffic Heatmaps &amp; Target URL Analytics</li>
+            <li><span class="chk">✓</span> robots.txt Compliance Monitoring</li>
+            <li><span class="chk">✓</span> Cloudflare Edge Synchronization</li>
+            <li class="disabled"><span class="chk">–</span> White-Label Agency Branding</li>
+          </ul>
+          <a href="https://checkout.freemius.com/mode/dialog/plugin/40970/plan/71174/?billing_cycle=annual&amp;trial=true&amp;licenses=5" target="_blank" rel="noopener" class="btn btn-primary btn-price-cta">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- 25 Sites Agency (Plan ID: 71175) -->
+        <div class="price-card fade-up" data-plan="25" data-plan-id="71175" data-licenses="25">
+          <div class="price-name">Agency</div>
+          <div class="price-sites">25 Website Licenses</div>
+          <div class="trial-pill">🎁 14-Day Free Trial</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="value" data-monthly="19.99" data-yearly="99.99" data-onetime="149.99">99.99</span>
+            <span class="period" data-period-monthly="/mo" data-period-yearly="/yr" data-period-onetime="one-time">/yr</span>
+          </div>
+          <div class="price-billing-note" data-note-monthly="Billed monthly • 14-day free trial" data-note-yearly="Billed annually at $99.99/yr ($8.33/mo) • Save 58%" data-note-onetime="One-time payment • Lifetime license &amp; updates">
+            Billed annually at $99.99/yr ($8.33/mo) • Save 58%
+          </div>
+          <p class="price-desc">Tailored for digital agencies, web studios, and site managers.</p>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> <strong>Everything in Professional</strong></li>
+            <li><span class="chk">✓</span> <strong>25 site licenses</strong></li>
+            <li><span class="chk">✓</span> <strong>White-Label Custom Branding</strong></li>
+            <li><span class="chk">✓</span> Executive Client PDF Reports</li>
+            <li><span class="chk">✓</span> Automated Monthly Client Delivery</li>
+            <li><span class="chk">✓</span> Cloud Bot Intelligence Feed</li>
+            <li><span class="chk">✓</span> WordPress Multisite Compatibility</li>
+            <li><span class="chk">✓</span> Priority Ticket Support (12h SLA)</li>
+          </ul>
+          <a href="https://checkout.freemius.com/mode/dialog/plugin/40970/plan/71175/?billing_cycle=annual&amp;trial=true&amp;licenses=25" target="_blank" rel="noopener" class="btn btn-outline btn-price-cta">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Unlimited Enterprise (Plan ID: 71176) -->
+        <div class="price-card fade-up" data-plan="unlimited" data-plan-id="71176" data-licenses="unlimited">
+          <div class="price-name">Unlimited</div>
+          <div class="price-sites">Unlimited Websites</div>
+          <div class="trial-pill">🎁 14-Day Free Trial</div>
+          <div class="price-amount">
+            <span class="currency">$</span>
+            <span class="value" data-monthly="29.99" data-yearly="149.99" data-onetime="199.99">149.99</span>
+            <span class="period" data-period-monthly="/mo" data-period-yearly="/yr" data-period-onetime="one-time">/yr</span>
+          </div>
+          <div class="price-billing-note" data-note-monthly="Billed monthly • 14-day free trial" data-note-yearly="Billed annually at $149.99/yr ($12.50/mo) • Save 58%" data-note-onetime="One-time payment • Lifetime license &amp; updates">
+            Billed annually at $149.99/yr ($12.50/mo) • Save 58%
+          </div>
+          <p class="price-desc">Uncapped protection for high-scale agencies and enterprise networks.</p>
+          <ul class="price-features">
+            <li><span class="chk">✓</span> <strong>Everything in Agency</strong></li>
+            <li><span class="chk">✓</span> <strong>Unlimited WordPress Websites</strong></li>
+            <li><span class="chk">✓</span> Full White-Label Rebranding</li>
+            <li><span class="chk">✓</span> Direct Slack / Skype Channel Support</li>
+            <li><span class="chk">✓</span> Custom Server Rule Implementation Help</li>
+            <li><span class="chk">✓</span> Early Access to All Beta Modules</li>
+            <li><span class="chk">✓</span> Lifetime Core Guarantee option</li>
+          </ul>
+          <a href="https://checkout.freemius.com/mode/dialog/plugin/40970/plan/71176/?billing_cycle=annual&amp;trial=true" target="_blank" rel="noopener" class="btn btn-secondary btn-price-cta">Start 14-Day Free Trial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real User Reviews -->
+  <section style="background: var(--white);">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Real User Reviews</span>
+        <h2>Verified Reviews from WordPress.org</h2>
+        <p>Real site owners and developers share their experience using Bot Traffic Shield in production.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <div>
+            <div class="stars">★★★★★</div>
+            <h4 class="testimonial-title">“This plugin does what it says!”</h4>
+            <p>“I'm using server level security measures and Cloudflare Pro. Bots were still hammering my site and my CPU usage was through the roof. Other WordPress firewall plugins were not effective, or were putting up too many barriers to legitimate traffic. This started blocking bots immediately and showed me exactly what was being blocked. Exactly what I needed.”</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">DG</div>
+            <div class="author-info">
+              <strong>Dan Greene (@dgreene423)</strong>
+              <span>Verified WordPress.org User</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div>
+            <div class="stars">★★★★★</div>
+            <h4 class="testimonial-title">“Works great – simple and effective”</h4>
+            <p>“Really solid plugin. Installs in seconds, starts blocking AI bots right away, and the analytics dashboard is clean and useful. Love that you can toggle individual crawlers and that real search engines stay completely safe. Lightweight, no fuss, does exactly what it should. Highly recommend.”</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">WP</div>
+            <div class="author-info">
+              <strong>wphelps0130</strong>
+              <span>Verified WordPress.org Reviewer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div>
+            <div class="stars">★★★★★</div>
+            <h4 class="testimonial-title">“First Class Plugin !”</h4>
+            <p>“Amazing – this plugin has been so effective in a very short time blocking 'visitor bots' I have never even heard of. Easy to install, I am grateful for the reduced rubbish traffic. Thank You!”</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">JK</div>
+            <div class="author-info">
+              <strong>jimk111</strong>
+              <span>WordPress Site Administrator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div>
+            <div class="stars">★★★★★</div>
+            <h4 class="testimonial-title">“Responsive Developer &amp; Granular Controls”</h4>
+            <p>“I tried it and it does what you say. The ability to determine which regional bots to allow and which to block (like Baidu or Yandex) was addressed directly by the developer in version 1.0.6. I really appreciate the speed of updates and great responsiveness!”</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">DA</div>
+            <div class="author-info">
+              <strong>darkangel1</strong>
+              <span>Regional Website Publisher</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background: var(--gray-1); border-top: 1px solid var(--stroke);">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Got Questions?</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about Bot Traffic Shield, AI crawler defense, and Pro features.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item fade-up active">
+          <button class="faq-question">
+            Will this affect my SEO rankings on Google or Bing?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p><strong>Absolutely not.</strong> Core search engines (Googlebot, Bingbot, Yahoo Slurp) are always protected in our core architecture and cannot be disabled in the settings. Allowed crawlers are checked and granted entry before any blocking logic runs. In Pro, we also run reverse and forward DNS verification to guarantee that legitimate search engines are always recognized and never blocked.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            How does Behavioral Bot Detection work?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Smart Bot Detection moves beyond User-Agent strings. It evaluates request velocity (requests per minute and burst frequency), missing standard browser headers (like Accept-Language, Accept, and Referer), session cookie behaviors, rapid 404 hit rates, and sequential crawl path traversal. This computes an explainable 0–100 Bot Score with confidence levels, allowing you to throttle or challenge automated traffic that pretends to be a regular browser.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            What is Fake Search Engine Bot Detection?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Many aggressive scrapers forge their User-Agent to look like <code>Mozilla/5.0 (compatible; Googlebot/2.1)</code> to bypass basic firewalls. Bot Traffic Shield Pro performs automated Reverse DNS and Forward DNS lookup against the connecting IP address to verify that the hostname actually belongs to Google or Microsoft. If the DNS check fails, the impostor is flagged and blocked with a Fake Bot notice.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            Does Bot Traffic Shield slow down my WordPress site?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No, quite the opposite! The plugin runs at priority 1 on the <code>init</code> hook before WordPress theme templates, page builders, or database queries are loaded. When a bot is blocked or throttled with an early 403 or 429 response, PHP execution terminates immediately, saving your CPU, RAM, and database connection pools from being consumed by scrapers.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            How does Rate Limiting work compared to a hard block?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Instead of an all-or-nothing approach, Rate Limiting lets you permit helpful scrapers or ambiguous bots while restricting them to reasonable thresholds (e.g. 30 or 60 requests per minute). When a visitor exceeds the limit, they receive an HTTP 429 Too Many Requests response with a <code>Retry-After</code> cooldown header. If the abuse continues, Pro temporarily blocks their IP address.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            What is the difference between User-Agent blocking and robots.txt?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>robots.txt is a polite advisory protocol: honest search engines respect it, but aggressive AI scraping bots and data harvesters frequently ignore it. Bot Traffic Shield combines both: it publishes proper Disallow directives in your virtual robots.txt while actively enforcing real-time 403 HTTP headers on page requests for dual-layer security.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            Is any visitor data or telemetry sent to external servers?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. We take privacy seriously. All request analytics, daily counters, and block logs remain stored locally in your own WordPress database. There are no external tracking scripts or telemetry on your frontend, making the plugin 100% GDPR-compliant. Pro Bot Intelligence only pulls downward signature updates without transmitting your visitor traffic.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question">
+            How do the 14-day free trial and billing options work?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Every premium tier (Starter, Professional, Agency, and Unlimited) includes a <strong>14-day risk-free free trial</strong> powered by Freemius. You can test behavioral bot detection, rate limiting, and all Pro features completely free for 14 days before committing. Choose between Monthly billing, Annual billing (discounted rates), or Lifetime one-time licenses for permanent peace of mind. You can cancel anytime during the trial with zero cost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <h2>Take Back Complete Control of Your Content Today</h2>
+        <p>Join over 700+ WordPress website owners preventing AI bots from harvesting their intellectual property and wasting server resources.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+          <a href="#pricing" class="btn btn-white btn-lg">Upgrade to Bot Traffic Shield Pro</a>
+          <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener" class="btn btn-lg" style="background:transparent;color:white;border:2px solid rgba(255,255,255,0.6);">Download Free on WordPress.org</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <img src="assets/images/icon-128x128.png" srcset="assets/images/icon-256x256.png 2x" alt="Bot Traffic Shield" class="logo-img" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/icon-256x256.png?rev=3384323';" />
+            <span>Bot Traffic Shield</span>
+          </a>
+          <p>The leading AI crawler blocking and traffic intelligence plugin for WordPress. Developed by the WordPress Satkhira Community.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#features">Free Core Engine</a>
+          <a href="#pro">Pro Intelligence</a>
+          <a href="#screenshots">Plugin Screenshots</a>
+          <a href="#comparison">Free vs Pro Compare</a>
+          <a href="#pricing">Pricing Plans</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener">WordPress.org Directory</a>
+          <a href="https://wordpress.org/plugins/bot-traffic-shield/#reviews" target="_blank" rel="noopener">5-Star User Reviews</a>
+          <a href="https://wpsatkhira.com/donate/" target="_blank" rel="noopener">Support Advancement</a>
+          <a href="mailto:info@wpsatkhira.com">Support &amp; Inquiries</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="https://wpsatkhira.com/" target="_blank" rel="noopener">WordPress Satkhira</a>
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener">Join Our Meetup</a>
+          <a href="https://profiles.wordpress.org/wpdelower/" target="_blank" rel="noopener">Delower Hossain</a>
+          <a href="https://profiles.wordpress.org/zakir021063008/" target="_blank" rel="noopener">Zakir H. Sujon</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 WordPress Satkhira Community. Open source software licensed under GPLv2 or later.</span>
+        <span>
+          <a href="https://wpsatkhira.com/" target="_blank" rel="noopener">wpsatkhira.com</a> · Built with ❤️ for WordPress
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll background effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Screenshot gallery switcher
+    const tabButtons = document.querySelectorAll('.screenshot-tab-btn');
+    const screenshotViews = document.querySelectorAll('.screenshot-view');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        screenshotViews.forEach(v => v.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetId = btn.dataset.target;
+        const targetView = document.getElementById(targetId);
+        if (targetView) targetView.classList.add('active');
+      });
+    });
+
+    // Lightbox Modal Functions
+    function openLightbox(imgSrc, title) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      img.src = imgSrc;
+      img.alt = title || 'Screenshot Zoom';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Pricing toggle (monthly / yearly / onetime)
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    const priceCards = document.querySelectorAll('.price-card');
+    const freemiusPluginId = '40970';
+
+    function updatePricing(period) {
+      const cycle = (period === 'monthly') ? 'monthly' : ((period === 'onetime') ? 'lifetime' : 'annual');
+      const isTrial = (period !== 'onetime');
+
+      priceCards.forEach(card => {
+        const valEl = card.querySelector('.price-amount .value');
+        const perEl = card.querySelector('.price-amount .period');
+        const noteEl = card.querySelector('.price-billing-note');
+        const pillEl = card.querySelector('.trial-pill');
+        const btnEl = card.querySelector('.btn-price-cta');
+
+        const planId = card.getAttribute('data-plan-id');
+        const licenses = card.getAttribute('data-licenses') || card.getAttribute('data-plan');
+
+        if (valEl && valEl.dataset[period]) {
+          valEl.textContent = valEl.dataset[period];
+        }
+        if (perEl) {
+          perEl.textContent = perEl.dataset['period' + period.charAt(0).toUpperCase() + period.slice(1)] || perEl.dataset['period-' + period] || (period === 'monthly' ? '/mo' : (period === 'yearly' ? '/yr' : 'one-time'));
+        }
+        if (noteEl) {
+          noteEl.textContent = noteEl.dataset['note' + period.charAt(0).toUpperCase() + period.slice(1)] || noteEl.dataset['note-' + period] || '';
+        }
+        if (pillEl) {
+          pillEl.textContent = (period === 'onetime') ? '💎 Lifetime License' : '🎁 14-Day Free Trial';
+        }
+        if (btnEl) {
+          if (period === 'onetime') {
+            btnEl.textContent = 'Get Lifetime License';
+          } else {
+            btnEl.textContent = 'Start 14-Day Free Trial';
+          }
+
+          let checkoutUrl = 'https://checkout.freemius.com/mode/dialog/plugin/' + freemiusPluginId + '/plan/' + planId + '/?billing_cycle=' + cycle + (isTrial ? '&trial=true' : '&trial=false');
+          if (licenses && licenses !== 'unlimited') {
+            checkoutUrl += '&licenses=' + licenses;
+          }
+          btnEl.setAttribute('href', checkoutUrl);
+        }
+      });
+    }
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const period = btn.dataset.period; // 'monthly', 'yearly', 'onetime'
+        updatePricing(period);
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 85;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
