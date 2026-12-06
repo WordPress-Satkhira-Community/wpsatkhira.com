@@ -1,107 +1,1462 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Satkhira WordPress Meetup</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPress Satkhira Community – Free Meetups &amp; Open-Source WordPress Plugins</title>
+  <meta name="description" content="WordPress Satkhira is a local community in Bangladesh that hosts free monthly WordPress meetups and builds free, open-source plugins for WordPress.org — including Bot Traffic Shield." />
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3758F9;
+      --primary-dark: #1B44C8;
+      --primary-light: #EEF2FF;
+      --secondary: #13C296;
+      --secondary-dark: #0EA882;
+      --secondary-light: #E8FBF6;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --rose: #EF4444;
+      --rose-light: #FEE2E2;
+      --purple: #8B5CF6;
+      --purple-light: #F3E8FF;
+      --black: #111928;
+      --dark: #1F2A37;
+      --dark-2: #374151;
+      --dark-3: #4B5563;
+      --dark-4: #6B7280;
+      --dark-5: #9CA3AF;
+      --body: #4B5563;
+      --body-secondary: #6B7280;
+      --stroke: #E5E7EB;
+      --stroke-light: #F3F4F6;
+      --gray-1: #F9FAFB;
+      --gray-2: #F3F4F6;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 20px -2px rgba(17, 25, 40, 0.06), 0 2px 6px -1px rgba(17, 25, 40, 0.04);
+      --shadow-card-hover: 0 16px 32px -4px rgba(55, 88, 249, 0.12), 0 6px 12px -2px rgba(17, 25, 40, 0.05);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--body);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stroke);
+      transition: var(--transition);
+    }
+    .header.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(55, 88, 249, 0.2);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark-2);
+    }
+    .nav a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(55, 88, 249, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(55, 88, 249, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .btn-white:hover {
+      background: var(--gray-1);
+      transform: translateY(-2px);
+    }
+    .btn-lg { padding: 15px 32px; font-size: 1.05rem; }
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      padding: 150px 0 90px;
+      background: linear-gradient(180deg, #F0F4FF 0%, #FAFBFD 60%, #ffffff 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -100px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(55, 88, 249, 0.12) 0%, rgba(55,88,249,0.02) 60%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(19, 194, 150, 0.1) 0%, rgba(19,194,150,0.02) 60%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: white;
+      border: 1px solid rgba(55, 88, 249, 0.2);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary) 0%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--body);
+      margin-bottom: 32px;
+      max-width: 540px;
+      line-height: 1.65;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--stroke);
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.2;
+    }
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--body-secondary);
+      font-weight: 500;
+    }
+
+    /* Hero card: next meetup + trending plugin */
+    .hero-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-pricing, 0 20px 45px -10px rgba(55, 88, 249, 0.15));
+    }
+    .hero-card-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--body-secondary);
+      margin-bottom: 12px;
+    }
+    .next-meetup {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed var(--stroke);
+    }
+    .date-tile {
+      width: 64px;
+      flex-shrink: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      text-align: center;
+      background: white;
+    }
+    .date-tile .m {
+      display: block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 0;
+    }
+    .date-tile .d {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--black);
+      padding: 6px 0;
+      line-height: 1.1;
+    }
+    .next-meetup strong {
+      display: block;
+      color: var(--black);
+      font-size: 1rem;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .next-meetup span { font-size: 0.85rem; color: var(--body-secondary); }
+    .trend-plugin {
+      display: block;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .trend-plugin:hover { border-color: rgba(55, 88, 249, 0.35); box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+    .trend-plugin img { width: 100%; aspect-ratio: 1544 / 500; object-fit: cover; }
+    .trend-plugin-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+    }
+    .trend-plugin-body img { width: 44px; height: 44px; border-radius: 10px; aspect-ratio: 1; }
+    .trend-plugin-body strong { display: block; color: var(--black); font-size: 0.98rem; }
+    .trend-plugin-body span { font-size: 0.82rem; color: var(--body-secondary); }
+    .trend-plugin-body .arrow { margin-left: auto; color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+
+    /* ========== TRUST BAR ========== */
+    .trust-bar {
+      padding: 35px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .trust-text h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+    .trust-text p {
+      font-size: 0.8rem;
+      color: var(--body-secondary);
+      line-height: 1.35;
+    }
+
+    /* ========== SECTION COMMON ========== */
+    section { padding: 90px 0; }
+    .section-alt { background: var(--gray-1); border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 55px;
+    }
+    .section-header .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-header p {
+      font-size: 1.08rem;
+      color: var(--body);
+      line-height: 1.65;
+    }
+    .section-footer { text-align: center; margin-top: 44px; }
+
+    /* ========== ABOUT ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-grid .section-header { text-align: left; margin: 0; }
+    .about-grid .section-header p + p { margin-top: 16px; }
+    .pillars { display: grid; gap: 18px; }
+    .pillar {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .pillar .feature-icon-box { margin-bottom: 0; flex-shrink: 0; font-size: 1.4rem; }
+    .pillar h3 { font-size: 1.08rem; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .pillar p { font-size: 0.92rem; line-height: 1.55; }
+
+    /* ========== SPOTLIGHT (TRENDING PLUGIN) ========== */
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .spotlight-media {
+      background: linear-gradient(135deg, #F0F4FF 0%, #E8FBF6 100%);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .spotlight-media img { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+    .spotlight-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .spotlight-shots img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--stroke); }
+    .spotlight-body { padding: 44px 40px; }
+    .spotlight-body h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 14px 0 12px;
+    }
+    .spotlight-body > p { font-size: 1rem; line-height: 1.65; margin-bottom: 22px; }
+    .check-list { display: grid; gap: 10px; margin-bottom: 28px; }
+    .check-list li { display: flex; gap: 10px; font-size: 0.94rem; color: var(--dark-2); }
+    .check-list li::before { content: '✓'; color: var(--secondary-dark); font-weight: 800; }
+    .spotlight-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 28px; }
+    .spotlight-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ========== CARDS (shared with plugin page) ========== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .features-grid.four { grid-template-columns: repeat(4, 1fr); }
+    .feature-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: left;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(55, 88, 249, 0.3);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .feature-icon-box.green { background: var(--secondary-light); color: var(--secondary); }
+    .feature-icon-box.purple { background: var(--purple-light); color: var(--purple); }
+    .feature-icon-box.amber { background: var(--amber-light); color: var(--amber); }
+    .feature-icon-box.rose { background: var(--rose-light); color: var(--rose); }
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .feature-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: var(--gray-2);
+      color: var(--dark-3);
+      border-radius: 4px;
+    }
+    .feature-tag.new { background: var(--secondary-light); color: var(--secondary-dark); }
+    .feature-tag.hot { background: var(--rose-light); color: #DC2626; }
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--body);
+      line-height: 1.6;
+    }
+
+    /* Plugin cards */
+    .plugin-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--body-secondary);
+      font-weight: 500;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--stroke-light);
+    }
+    .plugin-link {
+      margin-top: auto;
+      padding-top: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .plugin-link:hover { color: var(--primary-dark); }
+    .plugin-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--body-secondary);
+      margin: 0 0 18px;
+    }
+    .plugin-group-title + .features-grid { margin-bottom: 48px; }
+    .github-next { align-items: center; transition: var(--transition); }
+    .github-next:hover { border-color: rgba(55, 88, 249, 0.3); box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+    .github-next .plugin-link { margin: 0 0 0 auto; padding: 0; white-space: nowrap; }
+
+    /* ========== EVENTS ========== */
+    .events-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .event-next {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0F172A 100%);
+      color: rgba(255,255,255,0.9);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+    .event-next::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -30%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(19, 194, 150, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .event-next > * { position: relative; }
+    .event-next .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6EE7B7;
+      margin-bottom: 14px;
+    }
+    .event-next h3 { color: white; font-size: 1.55rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .event-next p { font-size: 0.98rem; line-height: 1.6; margin-bottom: 26px; }
+    .event-next ul { display: grid; gap: 10px; margin-bottom: 28px; font-size: 0.92rem; }
+    .event-next li { display: flex; gap: 10px; }
+    .event-list { display: grid; gap: 16px; }
+    .event-item {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      transition: var(--transition);
+    }
+    .event-item:hover { border-color: rgba(55, 88, 249, 0.3); box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+    .event-item .date-tile { width: 60px; }
+    .event-item .date-tile .d { font-size: 1.3rem; }
+    .event-info { flex: 1; min-width: 0; }
+    .event-info strong { display: block; color: var(--black); font-size: 1rem; line-height: 1.35; margin-bottom: 4px; }
+    .event-info span { font-size: 0.84rem; color: var(--body-secondary); }
+    .event-going {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: var(--secondary-light);
+      color: var(--secondary-dark);
+    }
+
+    /* ========== STEPS (shared with plugin page) ========== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(55, 88, 249, 0.15);
+    }
+    .step:hover .step-num {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.08);
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    /* ========== SPONSORS ========== */
+    .sponsor-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .sponsor-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 92px;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-lg);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark-2);
+      letter-spacing: -0.01em;
+      transition: var(--transition);
+    }
+    .sponsor-card:hover { color: var(--primary); border-color: rgba(55, 88, 249, 0.3); box-shadow: var(--shadow-card-hover); }
+
+    /* ========== CTA ========== */
+    .cta-section { padding: 90px 0; }
+    .cta-box {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 50%, #0F172A 100%);
+      border-radius: 28px;
+      padding: 68px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(19, 194, 150, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+      position: relative;
+      letter-spacing: -0.02em;
+    }
+    .cta-box p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 36px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .btn-ghost-light { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 70px 0 32px;
+      border-top: 1px solid #1E293B;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { color: white; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+      color: #94A3B8;
+    }
+    .footer-col h4 {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #94A3B8;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+    .footer-bottom a:hover { color: white; }
+
+    /* ========== ANIMATIONS ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+      .badge-dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { max-width: 620px; margin: 0 auto; }
+      .hero-card { max-width: 520px; margin: 0 auto; text-align: left; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .spotlight { grid-template-columns: 1fr; }
+      .events-layout { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid.four { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .sponsor-row { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-toggle { display: flex; }
+      .features-grid, .features-grid.four { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 48px 20px; }
+      .header-inner { height: 72px; }
+      .hero { padding: 120px 0 60px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .spotlight-media { padding: 22px; }
+      .spotlight-body { padding: 30px 22px; }
+      .event-item { flex-wrap: wrap; }
+      .event-going { margin-left: 78px; }
+      .github-next { flex-wrap: wrap; }
+      .github-next .plugin-link { margin-left: 68px; }
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid var(--stroke);
+      padding: 24px 20px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-weight: 600;
+      color: var(--dark);
+      padding: 8px 0;
+      font-size: 1rem;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <img class="logo" src="assets/img/logo.jpg">
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="assets/img/logo.jpg" alt="WordPress Satkhira logo" class="logo-img" width="40" height="40" />
+        <span>WP Satkhira</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#meetups">Meetups</a>
+        <a href="#get-involved">Get Involved</a>
+        <a href="#sponsors">Sponsors</a>
+        <div class="nav-actions">
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="color:#fff">Join the Meetup</a>
+        </div>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About the Community</a>
+      <a href="#plugins">Our Free Plugins</a>
+      <a href="#meetups">Meetups</a>
+      <a href="#get-involved">Get Involved</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="https://github.com/orgs/WordPress-Satkhira-Community/repositories" target="_blank" rel="noopener" class="btn btn-outline" style="text-align:center;">Browse Our GitHub</a>
+      <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align:center;">Join the Meetup</a>
+    </div>
+  </header>
+
+  <main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content fade-up">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            ⭐ 4.9 on Meetup • 156 members and growing
+          </div>
+          <h1>We meet, learn, and <span>ship free WordPress plugins</span> from Satkhira</h1>
+          <p>
+            WordPress Satkhira is a volunteer-run community in Bangladesh. We host free monthly meetups for anyone curious about WordPress, and we build open-source plugins together that thousands of sites rely on.
+          </p>
+          <div class="hero-ctas">
+            <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Join the Next Meetup</a>
+            <a href="#plugins" class="btn btn-outline btn-lg">Explore Our Plugins</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>156</strong>
+              <span>Members</span>
             </div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#who-we-are">Who We Are</a></li>
-                <li><a href="#sponsors">Sponsors</a></li>
-            </ul>
-            <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" class="btn-primary">Join Meetup</a>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to WordPress Satkhira Community</h1>
-            <p>Join our welcoming, active, and enthusiastic community of WordPress users, developers, and enthusiasts in Satkhira.</p>
-            <p><a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" class="btn-primary btn-large">Join Our Next Event</a> 
-            <a href="https://profiles.wordpress.org/wpsatkhira/" target="_blank" class="btn-primary btn-large">View Our Plugins</a></p>
-        </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Our Community</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>The WordPress Satkhira Meetup Group is for any WordPress user – new or experienced – who wants to learn more about WordPress, network with other users and developers, and discuss all things WordPress.</p>
-                    <p>We try to host at least one free meetup a month aimed at educating, connecting, and inspiring our community. All our Meetups are completely <strong>FREE</strong> to attend!</p>
-                </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Meetup Event Networking">
-                </div>
+            <div class="stat-item">
+              <strong>30+</strong>
+              <span>Meetups hosted</span>
             </div>
-        </div>
-    </section>
-
-    <section id="who-we-are" class="features">
-        <div class="container">
-            <h2>Who Should Join?</h2>
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="icon">🌱</div>
-                    <h3>Beginners</h3>
-                    <p>People who are not familiar with WordPress and want to start their journey in web development and content creation.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon">💼</div>
-                    <h3>Business Owners</h3>
-                    <p>People using WordPress for their business and websites to drive growth and manage their digital presence.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon">💻</div>
-                    <h3>Developers & Designers</h3>
-                    <p>Technical-minded developers, designers, freelancers, and experienced users who want to do more with WordPress.</p>
-                </div>
+            <div class="stat-item">
+              <strong>3,000+</strong>
+              <span>Active installs</span>
             </div>
-        </div>
-    </section>
-
-    <section class="community-photo">
-        <div class="photo-overlay"></div>
-        <div class="container relative">
-            <h2>We would love for you to be a part of our group!</h2>
-            <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" class="btn-primary">Become a Member</a>
-        </div>
-    </section>
-
-    <section id="sponsors" class="sponsors">
-        <div class="container">
-            <h2>Our Global Sponsors</h2>
-            <p>WordPress Global Community Sponsors help fund WordPress Meetup groups and WordCamps around the world. Thank you for your support!</p>
-            <div class="sponsor-logos">
-                <div class="sponsor-card">WordPress.com</div>
-                <div class="sponsor-card">WooCommerce</div>
-                <div class="sponsor-card">Jetpack</div>
-                <div class="sponsor-card">Bluehost</div>
-                <div class="sponsor-card">A2 Hosting</div>
+            <div class="stat-item">
+              <strong>8</strong>
+              <span>Free plugins</span>
             </div>
+          </div>
         </div>
-    </section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Satkhira WordPress Meetup</div>
-                <p>&copy; 2026 Satkhira WordPress Meetup. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank">Meetup Page</a>
-                    <a href="https://profiles.wordpress.org/wpsatkhira/" target="_blank">WordPress Plugin Page</a>
+        <div class="hero-visual fade-up">
+          <div class="hero-card">
+            <div class="hero-card-label">Latest meetup</div>
+            <div class="next-meetup">
+              <div class="date-tile" aria-hidden="true"><span class="m">Sep</span><span class="d">26</span></div>
+              <div>
+                <strong>The Future of WordPress: Opportunities, Challenges &amp; Our Responsibilities</strong>
+                <span>Sat, Sep 26, 2026 · Satkhira Specialized Hospital</span>
+              </div>
+            </div>
+            <div class="hero-card-label">🔥 Trending plugin</div>
+            <a href="bot-traffic-shield.html" class="trend-plugin">
+              <img src="assets/images/banner-772x250.png" srcset="assets/images/banner-1544x500.png 2x" alt="Bot Traffic Shield plugin banner" width="772" height="250" />
+              <div class="trend-plugin-body">
+                <img src="assets/images/icon-128x128.png" alt="" width="44" height="44" />
+                <div>
+                  <strong>Bot Traffic Shield</strong>
+                  <span>Block AI crawlers &amp; bad bots · ⭐ 5.0 · 1,000+ installs</span>
                 </div>
-            </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <section class="trust-bar" aria-label="Highlights">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🎟️</div>
+          <div class="trust-text">
+            <h4>Always Free to Attend</h4>
+            <p>Every meetup is free, funded by community sponsors</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">📅</div>
+          <div class="trust-text">
+            <h4>Monthly Meetups</h4>
+            <p>In-person sessions in Satkhira &amp; Khulna</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🧩</div>
+          <div class="trust-text">
+            <h4>GPL Open Source</h4>
+            <p>Every plugin is free on WordPress.org &amp; GitHub</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">🌏</div>
+          <div class="trust-text">
+            <h4>Official WordPress Chapter</h4>
+            <p>Part of the global WordPress meetup program</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="section-header fade-up">
+          <span class="eyebrow">Who We Are</span>
+          <h2>A local community with a global footprint</h2>
+          <p>The WordPress Satkhira Meetup is for any WordPress user — new or experienced — who wants to learn more, meet other users and developers, and talk about all things WordPress.</p>
+          <p>What started as a small gathering has turned into a working group of contributors. We learn together at meetups, then turn ideas into real plugins that site owners around the world install every day.</p>
+        </div>
+        <div class="pillars fade-up">
+          <div class="pillar">
+            <div class="feature-icon-box" aria-hidden="true">🤝</div>
+            <div>
+              <h3>Meet &amp; learn</h3>
+              <p>Talks, live demos and open Q&amp;A on everything from your first site to MCP servers and AI.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="feature-icon-box green" aria-hidden="true">🛠️</div>
+            <div>
+              <h3>Build together</h3>
+              <p>Plugin co-creation sessions where members pair up, review code and ship features as a team.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="feature-icon-box purple" aria-hidden="true">🚀</div>
+            <div>
+              <h3>Give back</h3>
+              <p>Everything we make is GPL-licensed and published free on WordPress.org for anyone to use.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending plugin spotlight -->
+  <section class="section-alt" id="trending">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Trending Now</span>
+        <h2>Bot Traffic Shield is our most popular plugin</h2>
+        <p>Built in our co-creation sessions, now protecting over a thousand WordPress sites from AI crawlers and content scrapers.</p>
+      </div>
+
+      <div class="spotlight fade-up">
+        <div class="spotlight-media">
+          <img src="assets/images/banner-772x250.png" srcset="assets/images/banner-1544x500.png 2x" alt="Bot Traffic Shield – Block bad bots and stop AI crawlers" width="772" height="250" loading="lazy" />
+          <div class="spotlight-shots">
+            <img src="assets/images/screenshot-1.png" alt="Bot Traffic Shield dashboard" loading="lazy" />
+            <img src="assets/images/screenshot-2.png" alt="AI crawler toggles" loading="lazy" />
+            <img src="assets/images/screenshot-3.png" alt="Blocking settings" loading="lazy" />
+          </div>
+        </div>
+        <div class="spotlight-body">
+          <span class="feature-tag hot">🔥 TRENDING</span>
+          <h3>Stop AI bots &amp; bad scrapers from stealing your content</h3>
+          <p>Bot Traffic Shield blocks AI crawlers and malicious scraper bots before your pages load — while keeping Google, Bing and other search engines whitelisted so your SEO stays safe.</p>
+          <ul class="check-list">
+            <li>One-click toggles for 15+ AI crawlers</li>
+            <li>Search engines permanently whitelisted</li>
+            <li>Lightweight PHP core with no slowdown</li>
+            <li>Pro add-on with behavioral scoring &amp; rate limiting</li>
+          </ul>
+          <div class="spotlight-stats">
+            <div class="stat-item"><strong>1,000+</strong><span>Active installs</span></div>
+            <div class="stat-item"><strong>5.0 ★</strong><span>WordPress.org rating</span></div>
+          </div>
+          <div class="spotlight-ctas">
+            <a href="bot-traffic-shield.html" class="btn btn-primary">Learn More &amp; Go Pro</a>
+            <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener" class="btn btn-outline">Free on WordPress.org</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plugins -->
+  <section id="plugins">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Free &amp; Open Source</span>
+        <h2>Plugins built by our community</h2>
+        <p>Small, focused plugins that solve one problem well. Install them free from WordPress.org, or read, fork and improve the code on GitHub.</p>
+      </div>
+
+      <h3 class="plugin-group-title fade-up">On WordPress.org</h3>
+      <div class="features-grid four">
+        <a class="feature-card fade-up" href="bot-traffic-shield.html">
+          <div class="feature-icon-box rose" aria-hidden="true">🛡️</div>
+          <h3>Bot Traffic Shield <span class="feature-tag hot">TRENDING</span></h3>
+          <p>Block AI crawlers and malicious data-scraper bots while keeping search engines whitelisted.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>1,000+ installs</span></div>
+          <span class="plugin-link">View plugin →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/simple-disable-xml-rpc/" target="_blank" rel="noopener">
+          <div class="feature-icon-box amber" aria-hidden="true">🔒</div>
+          <h3>Simple Disable XML-RPC</h3>
+          <p>Safely disable XML-RPC, block attacks with HTTP 403 and stop pingback DDoS.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>1,000+ installs</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/default-post-author/" target="_blank" rel="noopener">
+          <div class="feature-icon-box purple" aria-hidden="true">✍️</div>
+          <h3>Default Post Author</h3>
+          <p>Set a default author for new posts, pages and custom post types — capability-aware, with bulk update and WP-CLI.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>1,000+ installs</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/comments-shield/" target="_blank" rel="noopener">
+          <div class="feature-icon-box green" aria-hidden="true">💬</div>
+          <h3>Comments Shield</h3>
+          <p>Disable comments and stop spam, then bulk delete or clean every comment on your site in one click.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>50+ installs</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/quick-search-replace/" target="_blank" rel="noopener">
+          <div class="feature-icon-box" aria-hidden="true">🔎</div>
+          <h3>Quick Search Replace</h3>
+          <p>Search and replace across your WordPress database, with full serialization and multisite support.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>10+ installs</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/easy-svg-upload/" target="_blank" rel="noopener">
+          <div class="feature-icon-box purple" aria-hidden="true">🖼️</div>
+          <h3>Easy SVG Upload</h3>
+          <p>The easiest way to upload SVG image files to your WordPress media library.</p>
+          <div class="plugin-meta"><span>10+ installs</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/zenvy-shipping-progress-bar-for-woocommerce/" target="_blank" rel="noopener">
+          <div class="feature-icon-box green" aria-hidden="true">🚚</div>
+          <h3>Zenvy Shipping Progress Bar <span class="feature-tag new">NEW</span></h3>
+          <p>Free-shipping progress bar for WooCommerce mini-cart, cart and checkout. HPOS and Blocks compatible.</p>
+          <div class="plugin-meta"><span>New release</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+        <a class="feature-card fade-up" href="https://wordpress.org/plugins/wpsc-ultimate-testimonials/" target="_blank" rel="noopener">
+          <div class="feature-icon-box amber" aria-hidden="true">⭐</div>
+          <h3>WPSC Ultimate Testimonials</h3>
+          <p>Collect, manage and display customer testimonials with plenty of layout options.</p>
+          <div class="plugin-meta"><span>⭐ 5.0</span><span>New release</span></div>
+          <span class="plugin-link">View on WordPress.org →</span>
+        </a>
+      </div>
+
+      <h3 class="plugin-group-title fade-up">Coming soon</h3>
+      <a class="pillar github-next fade-up" href="https://github.com/WordPress-Satkhira-Community/simply-insert-headers-footers" target="_blank" rel="noopener">
+        <div class="feature-icon-box" aria-hidden="true">🧾</div>
+        <div>
+          <h3>Simply Insert Headers &amp; Footers</h3>
+          <p>Add analytics, pixels and custom scripts to your site's header or footer without editing theme files. In development on GitHub — contributions welcome.</p>
+        </div>
+        <span class="plugin-link">View on GitHub →</span>
+      </a>
+
+      <div class="section-footer fade-up" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://profiles.wordpress.org/wpsatkhira/" target="_blank" rel="noopener" class="btn btn-primary">All plugins on WordPress.org</a>
+        <a href="https://github.com/orgs/WordPress-Satkhira-Community/repositories" target="_blank" rel="noopener" class="btn btn-outline">Source code on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meetups -->
+  <section id="meetups" class="section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Meetups</span>
+        <h2>Come for the talks, stay for the people</h2>
+        <p>30+ meetups and counting. Here's what we've been up to recently.</p>
+      </div>
+
+      <div class="events-layout">
+        <div class="event-next fade-up">
+          <span class="eyebrow">Next meetup</span>
+          <h3>Our next meetup is being planned</h3>
+          <p>Join the group on Meetup to get notified as soon as the date, venue and topic are announced.</p>
+          <ul>
+            <li><span aria-hidden="true">📍</span> Satkhira &amp; Khulna, Bangladesh</li>
+            <li><span aria-hidden="true">🕓</span> Usually Saturday afternoons, 4:00 PM</li>
+            <li><span aria-hidden="true">🎟️</span> Free — no ticket needed</li>
+          </ul>
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener" class="btn btn-white">Get Notified on Meetup</a>
+        </div>
+
+        <div class="event-list">
+          <a class="event-item fade-up" href="https://www.meetup.com/satkhira-wordpress-meetup/events/316706933/" target="_blank" rel="noopener">
+            <div class="date-tile" aria-hidden="true"><span class="m">Sep</span><span class="d">26</span></div>
+            <div class="event-info">
+              <strong>The Future of WordPress: Opportunities, Challenges &amp; Our Responsibilities</strong>
+              <span>Sat, Sep 26, 2026 · Satkhira Specialized Hospital, Satkhira</span>
+            </div>
+            <span class="event-going">5 attended</span>
+          </a>
+          <a class="event-item fade-up" href="https://www.meetup.com/satkhira-wordpress-meetup/events/311942217/" target="_blank" rel="noopener">
+            <div class="date-tile" aria-hidden="true"><span class="m">Nov</span><span class="d">15</span></div>
+            <div class="event-info">
+              <strong>Exploring WordPress with MCP Server</strong>
+              <span>Sat, Nov 15, 2025 · Fryco Bangladesh, Satkhira</span>
+            </div>
+            <span class="event-going">10 attended</span>
+          </a>
+          <a class="event-item fade-up" href="https://www.meetup.com/satkhira-wordpress-meetup/events/310847171/" target="_blank" rel="noopener">
+            <div class="date-tile" aria-hidden="true"><span class="m">Sep</span><span class="d">7</span></div>
+            <div class="event-info">
+              <strong>Open Plugin Co-Creation</strong>
+              <span>Sun, Sep 7, 2025 · Secret Food, Khan Jahan Ali Road</span>
+            </div>
+            <span class="event-going">5 attended</span>
+          </a>
+          <a class="event-item fade-up" href="https://www.meetup.com/satkhira-wordpress-meetup/events/305240932/" target="_blank" rel="noopener">
+            <div class="date-tile" aria-hidden="true"><span class="m">Dec</span><span class="d">28</span></div>
+            <div class="event-info">
+              <strong>WordPress Plugin Innovators: Fueling Local Talent</strong>
+              <span>Sat, Dec 28, 2024 · Secret Food, Khan Jahan Ali Road</span>
+            </div>
+            <span class="event-going">6 attended</span>
+          </a>
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/events/?type=past" target="_blank" rel="noopener" class="plugin-link fade-up" style="text-align:center;">See all past meetups →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who should join -->
+  <section id="audience">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Who It's For</span>
+        <h2>There's a seat for everyone</h2>
+        <p>No experience required. If you use WordPress — or want to — you'll fit right in.</p>
+      </div>
+      <div class="features-grid four">
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box green" aria-hidden="true">🌱</div>
+          <h3>Beginners</h3>
+          <p>New to WordPress? Learn how to build your first site and get your questions answered.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box amber" aria-hidden="true">💼</div>
+          <h3>Business Owners</h3>
+          <p>Get more out of the site that runs your business — speed, security and growth.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box purple" aria-hidden="true">🎨</div>
+          <h3>Designers &amp; Freelancers</h3>
+          <p>Swap workflows, themes and client tips with people doing the same work.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon-box" aria-hidden="true">💻</div>
+          <h3>Developers</h3>
+          <p>Write plugins, review PRs and contribute to WordPress core and the plugin directory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section id="get-involved" class="section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Get Involved</span>
+        <h2>From first meetup to first commit</h2>
+        <p>Most of our contributors started as attendees. Here's the path.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-up">
+          <div class="step-num">1</div>
+          <h3>Join the group</h3>
+          <p>Become a member on Meetup so you hear about every event.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">2</div>
+          <h3>Show up</h3>
+          <p>Come to a meetup, say hello and share what you're working on.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">3</div>
+          <h3>Contribute</h3>
+          <p>Pick an issue on GitHub — code, docs, testing or translations.</p>
+        </div>
+        <div class="step fade-up">
+          <div class="step-num">4</div>
+          <h3>Ship it</h3>
+          <p>See your work released to thousands of sites on WordPress.org.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section id="sponsors">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="eyebrow">Sponsors</span>
+        <h2>Our meetups are free thanks to</h2>
+        <p>WordPress Global Community Sponsors fund meetup groups and WordCamps around the world. Thank you for supporting Satkhira.</p>
+      </div>
+      <div class="sponsor-row fade-up">
+        <div class="sponsor-card">WordPress.com</div>
+        <div class="sponsor-card">Woo</div>
+        <div class="sponsor-card">Jetpack</div>
+        <div class="sponsor-card">Hostinger</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <h2>Be part of WordPress in Satkhira</h2>
+        <p>Join 156 members who meet, learn and build open-source WordPress plugins together. It's free, and you're welcome.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener" class="btn btn-white btn-lg">Become a Member</a>
+          <a href="https://github.com/orgs/WordPress-Satkhira-Community/repositories" target="_blank" rel="noopener" class="btn btn-lg btn-ghost-light">Contribute on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <img src="assets/img/logo.jpg" alt="WordPress Satkhira logo" class="logo-img" width="40" height="40" />
+            <span>WP Satkhira</span>
+          </a>
+          <p>A volunteer-run WordPress community in Satkhira, Bangladesh. Free monthly meetups and free, open-source plugins for everyone.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Plugins</h4>
+          <a href="bot-traffic-shield.html">Bot Traffic Shield</a>
+          <a href="https://wordpress.org/plugins/simple-disable-xml-rpc/" target="_blank" rel="noopener">Simple Disable XML-RPC</a>
+          <a href="https://wordpress.org/plugins/default-post-author/" target="_blank" rel="noopener">Default Post Author</a>
+          <a href="https://wordpress.org/plugins/author/wpdelower/" target="_blank" rel="noopener">All 8 Plugins</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/" target="_blank" rel="noopener">Meetup Group</a>
+          <a href="https://www.meetup.com/satkhira-wordpress-meetup/events/" target="_blank" rel="noopener">All Events</a>
+          <a href="https://github.com/orgs/WordPress-Satkhira-Community/repositories" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.facebook.com/wpsatkhira" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="footer-col">
+          <h4>Organizers</h4>
+          <a href="https://profiles.wordpress.org/wpdelower/" target="_blank" rel="noopener">Delower Hossain</a>
+          <a href="https://profiles.wordpress.org/zakir021063008/" target="_blank" rel="noopener">Zakir H. Sujon</a>
+          <a href="https://wpsatkhira.com/donate/" target="_blank" rel="noopener">Support Our Work</a>
+          <a href="mailto:info@wpsatkhira.com">info@wpsatkhira.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 WordPress Satkhira Community. Plugins licensed under GPLv2 or later.</span>
+        <span>Built with ❤️ for WordPress in Satkhira</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll background effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
