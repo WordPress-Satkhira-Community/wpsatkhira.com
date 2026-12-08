@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Traffic Shield Pro – Advanced Bot Detection, Traffic Control &amp; AI Crawl Intelligence | WP Satkhira</title>
   <meta name="description" content="Bot Traffic Shield Pro gives WordPress sites intelligent protection against AI crawlers, scrapers, and automated traffic. Behavioral bot scoring, rate limiting, fake bot verification, and edge protection." />
+  <link rel="icon" href="assets/images/icon-128x128.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,15 +47,21 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--body);
       background: var(--white);
       line-height: 1.6;
       overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
+    section[id] { scroll-margin-top: 88px; }
     img { max-width: 100%; height: auto; display: block; }
     a { text-decoration: none; color: inherit; transition: var(--transition); }
     ul { list-style: none; }
@@ -209,8 +216,13 @@
     .mobile-toggle {
       display: none;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 5px;
+      min-width: 44px;
+      min-height: 44px;
       padding: 8px;
+      border-radius: 8px;
     }
     .mobile-toggle span {
       width: 24px;
@@ -218,6 +230,16 @@
       background: var(--black);
       border-radius: 2px;
       transition: var(--transition);
+      transform-origin: center;
+    }
+    .mobile-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .mobile-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* ========== HERO ========== */
@@ -258,6 +280,8 @@
     .badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 6px 14px;
       background: white;
@@ -268,12 +292,16 @@
       border-radius: 50px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
+      max-width: 100%;
+      line-height: 1.4;
+      text-align: center;
     }
     .badge-dot {
       width: 8px;
       height: 8px;
       background: var(--secondary);
       border-radius: 50%;
+      flex-shrink: 0;
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
@@ -338,11 +366,14 @@
       margin: 0 auto;
       border: 1px solid var(--stroke);
       position: relative;
+      text-align: left;
     }
     .hero-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--stroke);
       margin-bottom: 18px;
@@ -386,6 +417,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--black);
@@ -415,6 +448,8 @@
     .score-meter-footer {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 0.75rem;
       color: var(--body-secondary);
     }
@@ -455,7 +490,8 @@
     .blocked-meta strong {
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px 6px;
       color: var(--black);
       font-size: 0.88rem;
     }
@@ -473,6 +509,8 @@
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.02em;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .badge-block { color: var(--rose); background: var(--rose-light); }
     .badge-ratelimit { color: var(--amber); background: var(--amber-light); }
@@ -709,7 +747,7 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(55, 88, 249, 0.25);
     }
-    .pro-card-content { flex: 1; }
+    .pro-card-content { flex: 1; min-width: 0; }
     .pro-card-header {
       display: flex;
       align-items: center;
@@ -737,6 +775,10 @@
       color: var(--body);
       line-height: 1.6;
       margin-bottom: 12px;
+      overflow-wrap: break-word;
+    }
+    .pro-card p code {
+      word-break: break-word;
     }
     .pro-card-features {
       display: flex;
@@ -1143,7 +1185,8 @@
     .comparison-wrapper {
       border: 1px solid var(--stroke);
       border-radius: var(--radius-xl);
-      overflow: hidden;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: var(--shadow-card);
       background: white;
     }
@@ -1433,7 +1476,7 @@
 
     /* ========== RESPONSIVE ========== */
     @media (max-width: 1080px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 36px; }
       .hero p { margin-left: auto; margin-right: auto; }
       .hero-ctas { justify-content: center; }
       .hero-stats { justify-content: center; }
@@ -1444,23 +1487,170 @@
       .testimonials-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .paradigm-grid { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+      .paradigm-tag { justify-content: center; }
       .paradigm-arrow { transform: rotate(90deg); margin: 6px 0; }
     }
     @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      section[id] { scroll-margin-top: 76px; }
+      .section-header { margin-bottom: 36px; }
+      .section-header p { font-size: 0.98rem; }
       .nav { display: none; }
       .mobile-toggle { display: flex; }
-      .features-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
-      .steps::before { display: none; }
-      .pricing-grid { grid-template-columns: 1fr; }
-      .trust-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .cta-box { padding: 48px 20px; }
       .header-inner { height: 72px; }
-      .hero { padding: 120px 0 60px; }
-      .comparison-table { font-size: 0.82rem; }
+      .hero { padding: 108px 0 56px; }
+      .trust-bar { padding: 28px 0; }
+      .features-grid { grid-template-columns: 1fr; gap: 18px; }
+      .steps { grid-template-columns: 1fr; gap: 28px; }
+      .steps::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 18px; }
+      .paradigm-banner { padding: 24px 18px; margin-bottom: 40px; border-radius: var(--radius-lg); }
+      .paradigm-box { padding: 18px 16px; }
+      .paradigm-quote { font-size: 1.02rem; }
+      .screenshots-container { padding: 20px 14px; border-radius: var(--radius-lg); }
+      .screenshot-tabs { gap: 8px; padding-bottom: 12px; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+      .screenshot-tab-btn { padding: 9px 14px; font-size: 0.84rem; min-height: 40px; }
+      .screenshot-img-wrapper img { max-height: none; object-fit: contain; }
+      .screenshot-caption { flex-direction: column; align-items: flex-start; padding: 16px; }
+      .lightbox-modal { padding: 14px; }
+      .lightbox-close { top: 10px; right: 10px; width: 40px; height: 40px; }
+      .comparison-table { font-size: 0.85rem; }
       .comparison-table th, .comparison-table td { padding: 12px 14px; }
-      .screenshot-caption { flex-direction: column; align-items: flex-start; }
+      .cta-section { padding: 56px 0; }
+      .cta-box { padding: 44px 20px; border-radius: 20px; }
+      .footer { padding: 50px 0 28px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
+      .footer-brand p { max-width: none; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 10px; }
+    }
+    @media (max-width: 680px) {
+      .comparison-wrapper {
+        border-radius: var(--radius-lg);
+        overflow: visible;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+      }
+      .comparison-table,
+      .comparison-table tbody {
+        display: block;
+        width: 100%;
+      }
+      .comparison-table thead {
+        display: none;
+      }
+      .comparison-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border: 1px solid var(--stroke);
+        border-radius: var(--radius);
+        margin-bottom: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+      .comparison-table tbody tr:hover td {
+        background: inherit;
+      }
+      .comparison-table tbody tr.category-header {
+        display: block;
+        background: #0F172A;
+        border-color: #0F172A;
+        margin-top: 22px;
+        margin-bottom: 12px;
+        box-shadow: none;
+      }
+      .comparison-table tbody tr.category-header:first-child {
+        margin-top: 0;
+      }
+      .comparison-table .category-header td {
+        display: block;
+        background: #0F172A;
+        color: white;
+        border: none;
+        padding: 12px 16px;
+        font-size: 0.84rem;
+      }
+      .comparison-table td {
+        padding: 12px 14px;
+        border-bottom: none;
+        font-size: 0.86rem;
+      }
+      .comparison-table tbody tr:not(.category-header) td:first-child {
+        grid-column: 1 / -1;
+        border-bottom: 1px solid var(--stroke);
+        background: var(--gray-1);
+        padding: 12px 14px;
+      }
+      .comparison-table tbody tr:not(.category-header) td:nth-child(2),
+      .comparison-table tbody tr:not(.category-header) td:nth-child(3) {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.82rem;
+        line-height: 1.4;
+        padding: 10px 14px;
+        word-break: break-word;
+      }
+      .comparison-table tbody tr:not(.category-header) td:nth-child(2) {
+        border-right: 1px solid var(--stroke);
+      }
+      .comparison-table tbody tr:not(.category-header) td:nth-child(3) {
+        background: rgba(55, 88, 249, 0.04);
+      }
+      .comparison-table tbody tr:not(.category-header) td:nth-child(2)::before {
+        content: "Free Version";
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--body-secondary);
+      }
+      .comparison-table tbody tr:not(.category-header) td:nth-child(3)::before {
+        content: "Pro Edition";
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+      }
+    }
+    @media (max-width: 540px) {
+      .container { padding: 0 16px; }
+      .logo { font-size: 1.1rem; gap: 10px; }
+      .logo-img { width: 34px; height: 34px; }
+      .hero { padding: 98px 0 48px; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero p { font-size: 1rem; margin-bottom: 24px; }
+      .badge { font-size: 0.78rem; padding: 6px 12px; }
+      .hero-ctas { flex-direction: column; width: 100%; gap: 12px; margin-bottom: 28px; }
+      .hero-ctas .btn { width: 100%; white-space: normal; text-align: center; }
+      .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; text-align: center; }
+      .stat-item strong { font-size: 1.35rem; }
+      .hero-card { padding: 18px 14px; border-radius: var(--radius-lg); }
+      .blocked-item { padding: 10px; gap: 10px; }
+      .blocked-icon { width: 32px; height: 32px; }
+      .blocked-meta span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+      .blocked-badge { font-size: 0.64rem; padding: 3px 6px; }
+      .feature-card { padding: 24px 20px; }
+      .feature-card h3 { flex-wrap: wrap; }
+      .pro-card { flex-direction: column; gap: 14px; padding: 20px 18px; }
+      .pricing-toggle { margin-bottom: 34px; }
+      .toggle-wrapper { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px; gap: 4px; }
+      .toggle-btn { padding: 10px 6px; font-size: 0.82rem; text-align: center; white-space: nowrap; }
+      .toggle-btn .save-badge { top: -11px; right: 2px; font-size: 0.6rem; padding: 2px 6px; }
+      .price-card { padding: 26px 20px; }
+      .price-desc, .price-billing-note { min-height: auto; }
+      .price-card .btn { white-space: normal; text-align: center; }
+      .testimonial-card { padding: 22px 18px; }
+      .faq-question { padding: 16px 18px; font-size: 0.96rem; gap: 12px; }
+      .faq-item.active .faq-answer { max-height: 700px; padding: 0 18px 18px; }
+      .cta-box { padding: 36px 18px; }
+      .cta-box h2 { font-size: 1.65rem; }
+      .cta-box p { font-size: 0.98rem; margin-bottom: 26px; }
+      .cta-actions { flex-direction: column; width: 100%; }
+      .cta-actions .btn { width: 100%; white-space: normal; text-align: center; }
     }
 
     /* Mobile Menu Drawer */
@@ -1470,20 +1660,31 @@
       top: 72px;
       left: 0;
       right: 0;
+      max-height: calc(100vh - 72px);
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: white;
       border-bottom: 1px solid var(--stroke);
-      padding: 24px 20px;
+      padding: 20px 20px 28px;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       z-index: 999;
       box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a {
+    .mobile-menu a:not(.btn) {
       font-weight: 600;
       color: var(--dark);
-      padding: 8px 0;
+      padding: 10px 4px;
       font-size: 1rem;
+      border-bottom: 1px solid var(--stroke-light);
+    }
+    .mobile-menu .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+      margin-top: 4px;
     }
   </style>
 </head>
@@ -1507,7 +1708,7 @@
          <a href="#pricing" class="btn btn-primary btn-sm" style="color:#fff">Buy Now</a>
         </div>
       </nav>
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -1530,7 +1731,7 @@
         <div class="hero-content fade-up">
           <div class="badge">
             <span class="badge-dot"></span>
-            ⭐ 5.0/5.0 on WordPress.org • 700+ Active Sites
+            ⭐ 5.0/5.0 on WordPress.org • 1,000+ Active Sites • v2.2
           </div>
           <h1>Stop AI Bots &amp; Bad Scrapers from <span>Stealing Your Content</span></h1>
           <p>
@@ -1546,7 +1747,7 @@
               <span>100% 5-Star Reviews</span>
             </div>
             <div class="stat-item">
-              <strong>700+</strong>
+              <strong>1,000+</strong>
               <span>Active Installations</span>
             </div>
             <div class="stat-item">
@@ -1669,9 +1870,9 @@
   <section id="features">
     <div class="container">
       <div class="section-header fade-up">
-        <span class="eyebrow">Free Core Engine</span>
+        <span class="eyebrow">Free Core Engine • v2.2</span>
         <h2>Rock-Solid Free Foundation on WordPress.org</h2>
-        <p>Bot Traffic Shield comes with powerful out-of-the-box features trusted by over 700+ websites worldwide, with zero lock-in and zero bloat.</p>
+        <p>Bot Traffic Shield v2.2 comes with powerful out-of-the-box features trusted by 1,000+ websites worldwide (WordPress 6.0–7.1.5, PHP 7.4+), with zero lock-in and zero bloat.</p>
       </div>
 
       <div class="features-grid">
@@ -1689,44 +1890,44 @@
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box purple">🎛️</div>
-          <h3>Granular AI Toggles</h3>
-          <p>Individual on/off switches for 15+ AI providers (OpenAI, Anthropic, Google-Extended, Meta, Apple, Perplexity, ByteDance, Common Crawl, etc.).</p>
+          <h3>30 AI Crawler Policies <span class="feature-tag new">NEW v2.1.3</span></h3>
+          <p>Individual on/off toggles for 15+ free AI crawler groups (OpenAI, Anthropic, Google-Extended, Meta, Apple, Perplexity, ByteDance, Common Crawl) plus 15 Pro AI previews ready to unlock.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box amber">🌏</div>
-          <h3>Regional Search Rules <span class="feature-tag new">NEW v1.0.6</span></h3>
-          <p>Control regional and specialized search engines (Baidu, Yandex, DuckDuckGo, SEO crawlers). Block non-relevant regional traffic with full safety prompts.</p>
+          <h3>Regional Search Rules</h3>
+          <p>Control regional and specialized search engines (Baidu, Yandex, DuckDuckGo, social previews, SEO crawlers). Block non-relevant regional traffic with confirmation prompts.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box">📊</div>
-          <h3>Chart.js Analytics</h3>
-          <p>Built-in interactive line trends and doughnut charts with 7, 14, and 30-day filters. Summary KPI cards for total blocks, today's blocks, and top scrapers.</p>
+          <h3>Bandwidth &amp; Chart.js Analytics <span class="feature-tag new">NEW v2.1.2</span></h3>
+          <p>Dual-metric Chart.js trends (Blocked Requests &amp; Estimated Bandwidth Saved), 6 KPI cards including DB Queries Spared, Top Scrapers Leaderboard, Live Threats Feed, and AJAX refresh.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box green">📝</div>
-          <h3>Dual robots.txt Sync</h3>
-          <p>Generates real-time Disallow rules for blocked AI bots and explicit Allow rules for search engines, protecting against both polite and rogue crawlers.</p>
+          <h3>Smart robots.txt Sync <span class="feature-tag new">UPDATED v2.2</span></h3>
+          <p>Generates real-time Disallow rules for blocked AI bots and Allow rules for search engines, while always serving <code>GET/HEAD /robots.txt</code> so crawlers read your policy cleanly.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box purple">📤</div>
           <h3>Paginated Logs &amp; CSV</h3>
-          <p>Browse through historical blocks with IP, bot identifier, User-Agent, and timestamps. One-click filtered CSV exports with Excel UTF-8 BOM encoding.</p>
+          <p>Browse historical blocks (20 per page) with IP, bot identifier, User-Agent, and timestamps. Configure max log retention, toggle logging anytime, and export UTF-8 BOM CSV reports.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box amber">🔧</div>
           <h3>Custom Blocklist &amp; Admin Bar</h3>
-          <p>Add custom User-Agent strings line by line, manage master on/off status, and monitor live "Blocked Today" counts directly in the WP admin topbar.</p>
+          <p>Add custom User-Agent strings line by line, toggle the Admin Bar live "Blocked Today" widget, manage master on/off status, and receive context-aware shield status notices.</p>
         </div>
 
         <div class="feature-card fade-up">
           <div class="feature-icon-box">🚀</div>
           <h3>O(1) Lean Performance</h3>
-          <p>Zero external API calls on frontend, automatic 60-day stats pruning, local Chart.js, and instant lookups that preserve your server resources.</p>
+          <p>Zero external API calls on frontend, automatic 60-day stats pruning, local Chart.js, and instant O(1) lookups that preserve your server resources.</p>
         </div>
       </div>
     </div>
@@ -2070,29 +2271,29 @@
             AI Crawler Rules
           </button>
           <button class="screenshot-tab-btn" data-target="screen-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Search Engine Rules
+          </button>
+          <button class="screenshot-tab-btn" data-target="screen-4">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             Settings &amp; Blocklist
           </button>
-          <button class="screenshot-tab-btn" data-target="screen-4">
+          <button class="screenshot-tab-btn" data-target="screen-5">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             Activity Logs &amp; CSV
-          </button>
-          <button class="screenshot-tab-btn" data-target="screen-5">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Admin Bar Widget
           </button>
         </div>
 
         <div class="screenshot-display">
           <!-- Screenshot 1 -->
           <div class="screenshot-view active" id="screen-1">
-            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-1.png', 'Analytics Dashboard & Charts')">
-              <img src="assets/images/screenshot-1.png" alt="Interactive Analytics Dashboard" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-1.png';" />
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-1.png', 'Analytics Dashboard & Charts', 'https://ps.w.org/bot-traffic-shield/assets/screenshot-1.png?rev=3716357')">
+              <img src="assets/images/screenshot-1.png" alt="Interactive Analytics Dashboard" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-1.png?rev=3716357';" />
             </div>
             <div class="screenshot-caption">
               <div>
                 <h4>Interactive Analytics Dashboard &amp; Trend Charts</h4>
-                <p>Monitor blocked crawler traffic with interactive Chart.js line charts, breakdown doughnuts, and KPI summary cards (Total Blocks, Today's Blocks, Active Rules, Top Scraper).</p>
+                <p>Monitor blocked crawler traffic with interactive Chart.js line charts, breakdown doughnuts, and KPI summary cards (Total Blocks, Bandwidth Saved, Active Rules, Top Scraper).</p>
               </div>
               <span class="zoom-hint">🔍 Click to zoom</span>
             </div>
@@ -2100,8 +2301,8 @@
 
           <!-- Screenshot 2 -->
           <div class="screenshot-view" id="screen-2">
-            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-2.png', 'Granular AI Crawler Rules')">
-              <img src="assets/images/screenshot-2.png" alt="Granular AI Crawler Rules" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-2.png';" />
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-2.png', 'Granular AI Crawler Rules', 'https://ps.w.org/bot-traffic-shield/assets/screenshot-2.png?rev=3716357')">
+              <img src="assets/images/screenshot-2.png" alt="Granular AI Crawler Rules" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-2.png?rev=3716357';" />
             </div>
             <div class="screenshot-caption">
               <div>
@@ -2114,13 +2315,13 @@
 
           <!-- Screenshot 3 -->
           <div class="screenshot-view" id="screen-3">
-            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-3.png', 'General Settings & Custom Blocklist')">
-              <img src="assets/images/screenshot-3.png" alt="General Settings Page" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-3.png';" />
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-3.png', 'Search Engine Rules', 'https://ps.w.org/bot-traffic-shield/assets/screenshot-3.png?rev=3716357')">
+              <img src="assets/images/screenshot-3.png" alt="Search Engine Rules Panel" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-3.png?rev=3716357';" />
             </div>
             <div class="screenshot-caption">
               <div>
-                <h4>General Settings, Master Switch &amp; Custom Blocklist</h4>
-                <p>Easily toggle the entire shield on/off, control logging status, and input custom User-Agent signatures one per line with immediate real-time enforcement.</p>
+                <h4>Search Engine Rules &amp; Regional Crawler Controls</h4>
+                <p>Core search engines (Google, Bing, Yahoo) remain permanently protected while regional search engines, social link previews, and SEO crawlers can be toggled individually.</p>
               </div>
               <span class="zoom-hint">🔍 Click to zoom</span>
             </div>
@@ -2128,13 +2329,13 @@
 
           <!-- Screenshot 4 -->
           <div class="screenshot-view" id="screen-4">
-            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-4.png', 'Activity Log & CSV Export')">
-              <img src="assets/images/screenshot-4.png" alt="Activity Log and CSV Export" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-4.png';" />
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-4.png', 'General Settings & Custom Blocklist', 'https://ps.w.org/bot-traffic-shield/assets/screenshot-4.png?rev=3716357')">
+              <img src="assets/images/screenshot-4.png" alt="General Settings and Custom Blocklist" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-4.png?rev=3716357';" />
             </div>
             <div class="screenshot-caption">
               <div>
-                <h4>Paginated Activity Logs &amp; CSV Export</h4>
-                <p>Search and inspect every intercepted bot attempt with full timestamps, bot names, IP addresses, and User-Agents. Export reports to CSV for spreadsheet analysis.</p>
+                <h4>General Settings, Master Switch &amp; Custom Blocklist</h4>
+                <p>Easily toggle the entire shield on/off, control logging and admin bar settings, and input custom User-Agent signatures one per line with immediate enforcement.</p>
               </div>
               <span class="zoom-hint">🔍 Click to zoom</span>
             </div>
@@ -2142,13 +2343,13 @@
 
           <!-- Screenshot 5 -->
           <div class="screenshot-view" id="screen-5">
-            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-5.png', 'Admin Bar Live Counter')">
-              <img src="assets/images/screenshot-5.png" alt="Admin Bar Widget" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-5.png';" />
+            <div class="screenshot-img-wrapper" onclick="openLightbox('assets/images/screenshot-5.png', 'Activity Log & CSV Export', 'https://ps.w.org/bot-traffic-shield/assets/screenshot-5.png?rev=3716357')">
+              <img src="assets/images/screenshot-5.png" alt="Activity Log and CSV Export" onerror="this.onerror=null; this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-5.png?rev=3716357';" />
             </div>
             <div class="screenshot-caption">
               <div>
-                <h4>WordPress Admin Bar Quick Counter Widget</h4>
-                <p>Live "Blocked Today" counter in the top admin bar with instant jump links to Analytics, AI Rules, Activity Log, and Settings with zero overhead.</p>
+                <h4>Paginated Activity Logs &amp; CSV Export</h4>
+                <p>Inspect intercepted bot attempts with timestamps, bot identifiers, IP addresses, and User-Agent strings, and export filtered CSV reports for Excel analysis.</p>
               </div>
               <span class="zoom-hint">🔍 Click to zoom</span>
             </div>
@@ -2161,7 +2362,7 @@
   <!-- Lightbox Modal -->
   <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
     <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <button class="lightbox-close" aria-label="Close preview" onclick="closeLightbox()">&times;</button>
       <img id="lightboxImg" src="" alt="Screenshot Full View" />
     </div>
   </div>
@@ -2227,8 +2428,8 @@
                 <span class="feature-name">Known AI Crawler Blocking (User-Agent based)</span>
                 <span class="feature-sub">Blocks GPTBot, ClaudeBot, Bytespider, Perplexity, etc.</span>
               </td>
-              <td><span class="check">✓ 15+ Groups</span></td>
-              <td><span class="check">✓ 50+ Providers + Cloud Sync</span></td>
+              <td><span class="check">✓ 15+ Free (+15 Pro Previews)</span></td>
+              <td><span class="check">✓ 30+ Built-In + Cloud Sync</span></td>
             </tr>
             <tr>
               <td>
@@ -2325,7 +2526,7 @@
                 <span class="feature-name">Regional Search Engine Controls</span>
                 <span class="feature-sub">Toggle Baidu, Yandex, DuckDuckGo, social crawlers</span>
               </td>
-              <td><span class="check">✓ In v1.0.6</span></td>
+              <td><span class="check">✓ Included</span></td>
               <td><span class="check">✓ Advanced Controls</span></td>
             </tr>
             <tr>
@@ -2465,11 +2666,11 @@
             </tr>
             <tr>
               <td>
-                <span class="feature-name">Bandwidth Savings Estimator</span>
-                <span class="feature-sub">Calculates hosting bandwidth saved by stopping crawlers</span>
+                <span class="feature-name">Bandwidth &amp; Query Savings Estimator</span>
+                <span class="feature-sub">Estimates hosting bandwidth and DB queries spared by stopping crawlers</span>
               </td>
-              <td><span class="cross">–</span></td>
-              <td><span class="check">✓ Bandwidth Prevention Metric</span></td>
+              <td><span class="check">✓ Basic (MB/GB &amp; Queries Saved)</span></td>
+              <td><span class="check">✓ Full Bandwidth &amp; ROI Insights</span></td>
             </tr>
             <tr>
               <td>
@@ -2742,14 +2943,14 @@
         <div class="testimonial-card fade-up">
           <div>
             <div class="stars">★★★★★</div>
-            <h4 class="testimonial-title">“Responsive Developer &amp; Granular Controls”</h4>
-            <p>“I tried it and it does what you say. The ability to determine which regional bots to allow and which to block (like Baidu or Yandex) was addressed directly by the developer in version 1.0.6. I really appreciate the speed of updates and great responsiveness!”</p>
+            <h4 class="testimonial-title">“It works, but its features were limited, but now fixed.”</h4>
+            <p>“I tried it and it does what you say. The problem is that it lacks one important feature for our site, the ability to determine which bots to allow and which to block. For example a site that is regional in its scope, such as ours, has no reason to allow Yandex or Baidu. PLEASE NOTE: The developer has addressed my concern, which I really appreciate, and have given it 5 stars.”</p>
           </div>
           <div class="testimonial-author">
             <div class="author-avatar">DA</div>
             <div class="author-info">
               <strong>darkangel1</strong>
-              <span>Regional Website Publisher</span>
+              <span>Verified WordPress.org Reviewer</span>
             </div>
           </div>
         </div>
@@ -2855,8 +3056,8 @@
     <div class="container">
       <div class="cta-box fade-up">
         <h2>Take Back Complete Control of Your Content Today</h2>
-        <p>Join over 700+ WordPress website owners preventing AI bots from harvesting their intellectual property and wasting server resources.</p>
-        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+        <p>Join 1,000+ WordPress website owners preventing AI bots from harvesting their intellectual property and wasting server resources.</p>
+        <div class="cta-actions" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
           <a href="#pricing" class="btn btn-white btn-lg">Upgrade to Bot Traffic Shield Pro</a>
           <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener" class="btn btn-lg" style="background:transparent;color:white;border:2px solid rgba(255,255,255,0.6);">Download Free on WordPress.org</a>
         </div>
@@ -2917,11 +3118,21 @@
     // Mobile menu toggle
     const mobileToggle = document.getElementById('mobileToggle');
     const mobileMenu = document.getElementById('mobileMenu');
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      mobileToggle.classList.toggle('active', open);
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     mobileToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
+      setMobileMenu(!mobileMenu.classList.contains('open'));
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && mobileMenu.classList.contains('open')) {
+        setMobileMenu(false);
+      }
     });
 
     // Screenshot gallery switcher
@@ -2941,9 +3152,13 @@
     });
 
     // Lightbox Modal Functions
-    function openLightbox(imgSrc, title) {
+    function openLightbox(imgSrc, title, fallbackSrc) {
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImg');
+      img.onerror = fallbackSrc ? () => {
+        img.onerror = null;
+        img.src = fallbackSrc;
+      } : null;
       img.src = imgSrc;
       img.alt = title || 'Screenshot Zoom';
       modal.classList.add('open');
@@ -2957,7 +3172,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        closeLightbox();
+        setMobileMenu(false);
+      }
     });
 
     // Pricing toggle (monthly / yearly / onetime)
@@ -3040,10 +3258,12 @@
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          const offset = 85;
+          const offset = (header ? header.offsetHeight : 80) + 8;
           const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
           window.scrollTo({ top, behavior: 'smooth' });
         }
