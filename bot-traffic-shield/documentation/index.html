@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Traffic Shield — Official Documentation &amp; Settings Mastery Guide</title>
+  <meta name="description" content="Complete documentation and settings mastery guide for Bot Traffic Shield (Free v2.1.1) and Bot Traffic Shield Pro (v2.0.1). Learn how to configure smart bot detection, rate limiting, SEO whitelisting, and zero false positives." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="css/docs.css" />
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="docs-header">
+    <div class="header-left">
+      <button class="btn-mobile-sidebar" id="btn-mobile-sidebar" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="../bot-traffic-shield.html" class="brand-logo">
+        <img src="../assets/images/icon-128x128.png" alt="Bot Traffic Shield Logo" onerror="this.src='https://ps.w.org/bot-traffic-shield/assets/icon-128x128.png';" />
+        <span>Bot Traffic Shield</span>
+      </a>
+      <span class="version-pill">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
+        Free v2.1.1 / Pro v2.0.1
+      </span>
+    </div>
+
+    <div class="header-center">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="docs-search-input" placeholder="Search settings, rules, error codes..." readonly />
+        <span class="search-shortcut">⌘K</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="#quickstart" class="header-nav-link">5-Min Setup</a>
+      <a href="#settings-calculator" class="header-nav-link">Settings Calculator</a>
+      <a href="#troubleshooting" class="header-nav-link">Troubleshooting</a>
+      <a href="../bot-traffic-shield.html#pricing" class="header-nav-link" style="color:var(--color-pro);font-weight:600;">Upgrade to Pro</a>
+      <button class="btn-theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Docs Layout Shell -->
+  <div class="docs-layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-section">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-nav-item"><a href="#introduction" class="sidebar-link active"><span>Overview &amp; Philosophy</span></a></li>
+          <li class="sidebar-nav-item"><a href="#quickstart" class="sidebar-link"><span>5-Min Zero-Risk Setup</span> <span class="badge badge-core">MUST READ</span></a></li>
+          <li class="sidebar-nav-item"><a href="#architecture" class="sidebar-link"><span>Request Execution Flow</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-vs-pro" class="sidebar-link"><span>Free vs Pro Comparison</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Free Version Engine</div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-nav-item"><a href="#free-dashboard" class="sidebar-link"><span>Dashboard &amp; KPI Cards</span> <span class="badge badge-free">FREE</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-general-settings" class="sidebar-link"><span>General Configuration</span> <span class="badge badge-free">FREE</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-ai-rules" class="sidebar-link"><span>AI Crawler Rules</span> <span class="badge badge-free">FREE</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-search-engines" class="sidebar-link"><span>SEO &amp; Search Engine Rules</span> <span class="badge badge-free">FREE</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-activity-log" class="sidebar-link"><span>Activity Log &amp; CSV Export</span> <span class="badge badge-free">FREE</span></a></li>
+          <li class="sidebar-nav-item"><a href="#free-robots" class="sidebar-link"><span>robots.txt Dynamic Sync</span> <span class="badge badge-free">FREE</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Pro Intelligence</div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-nav-item"><a href="#smart-bot-detection" class="sidebar-link"><span>Smart Bot Detection &amp; Scoring</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#monitor-vs-enforce" class="sidebar-link"><span>Monitor vs Enforce Mode</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#why-blocked" class="sidebar-link"><span>"Why Was This Blocked?"</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#unknown-bots" class="sidebar-link"><span>Unknown Bot Discovery</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#learning-mode" class="sidebar-link"><span>Safe / Learning Mode</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#rate-limiting" class="sidebar-link"><span>Multi-Tier Rate Limiting</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#ip-management" class="sidebar-link"><span>IP Management &amp; Timed Bans</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#fake-bots" class="sidebar-link"><span>Fake Search Bot Verification</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#ai-presets" class="sidebar-link"><span>AI Content Policies &amp; Presets</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#path-rules" class="sidebar-link"><span>Path-Based Rules &amp; Builder</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#challenges-turnstile" class="sidebar-link"><span>Bot Challenges &amp; Turnstile</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#ecommerce-api-shield" class="sidebar-link"><span>WooCommerce &amp; REST API Shield</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#analytics-heatmaps" class="sidebar-link"><span>Advanced Analytics &amp; Heatmaps</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#alerts-anomalies" class="sidebar-link"><span>Multi-Channel Alerts &amp; Spikes</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#edge-server-blocking" class="sidebar-link"><span>Cloudflare Edge &amp; Server Rules</span> <span class="badge badge-pro">PRO</span></a></li>
+          <li class="sidebar-nav-item"><a href="#cloud-intelligence" class="sidebar-link"><span>Central Bot Intelligence Feed</span> <span class="badge badge-pro">PRO</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Mastery &amp; Tools</div>
+        <ul class="sidebar-nav">
+          <li class="sidebar-nav-item"><a href="#settings-calculator" class="sidebar-link"><span>Interactive Profile Calculator</span> <span class="badge badge-new">TOOL</span></a></li>
+          <li class="sidebar-nav-item"><a href="#site-recipes" class="sidebar-link"><span>Site-Specific Recipes</span></a></li>
+          <li class="sidebar-nav-item"><a href="#troubleshooting" class="sidebar-link"><span>Troubleshooting &amp; FAQ</span></a></li>
+          <li class="sidebar-nav-item"><a href="#settings-glossary" class="sidebar-link"><span>Settings Glossary Cheat Sheet</span></a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Main Content Stream -->
+    <main class="docs-main">
+      
+      <div class="docs-breadcrumb">
+        <a href="../bot-traffic-shield.html">Home</a>
+        <span>/</span>
+        <a href="#introduction">Documentation</a>
+        <span>/</span>
+        <span>Settings Mastery Guide</span>
+      </div>
+
+      <!-- Introduction Section -->
+      <section id="introduction">
+        <h1>Bot Traffic Shield Documentation</h1>
+        <p class="docs-lead">
+          The comprehensive administrator reference for mastering <strong>Bot Traffic Shield</strong> (Free v2.1.1) and <strong>Bot Traffic Shield Pro</strong> (v2.0.1). Protect your original content from unauthorized AI crawlers, eliminate rogue scrapers, prevent bandwidth waste, and safeguard your SEO rankings with complete confidence.
+        </p>
+
+        <div class="docs-hero-card">
+          <h2>Why Websites Use Bot Traffic Shield</h2>
+          <p>Over 700+ websites worldwide deploy Bot Traffic Shield to solve two critical problems:</p>
+          <ul style="margin-bottom: 0.5rem;">
+            <li><strong>AI Content Harvesting:</strong> LLM companies (OpenAI, Anthropic, ByteDance, Google) crawl millions of pages daily to train proprietary models without compensation or attribution.</li>
+            <li><strong>Server Exhaustion &amp; Scraping:</strong> Competitor scraping scripts, automated product pricing harvesters, and rogue spiders generate up to 50–70% of total website traffic, wasting hosting bandwidth and spiking CPU/RAM usage.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <h4>The Free vs Pro Philosophy</h4>
+            <p>
+              <strong>Free Version</strong> answers: <em>“Which known AI bots should I block by User-Agent?”</em><br />
+              <strong>Pro Version</strong> answers: <em>“Who is crawling my site, how are they behaving, and what should I do about them?”</em>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Minute Zero-Risk Setup Guide -->
+      <section id="quickstart">
+        <h2>⚡ 5-Minute "Zero-Risk" Mastery Guide</h2>
+        <p>
+          The #1 reason users feel overwhelmed is fear of <em>breaking their Google search ranking</em> or <em>locking out real customers</em>. Follow this battle-tested 4-step sequence to achieve maximum protection with <strong>zero risk of false positives</strong>.
+        </p>
+
+        <div class="callout callout-tip">
+          <div class="callout-icon">🛡️</div>
+          <div class="callout-body">
+            <h4>Rule #1: Core SEO Cannot Be Broken by Accident</h4>
+            <p>
+              Googlebot, Bingbot, and Yahoo are <strong>hard-whitelisted</strong> in the plugin core. There is literally no toggle switch to disable them. Real search engine spiders are evaluated before any blocking code runs, so your organic Google rankings remain 100% safe.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-title">Step 1: Activate &amp; Verify Free AI Blocking</div>
+            <p>
+              Upon activation, Bot Traffic Shield is enabled by default. It immediately begins returning clean <code>403 Forbidden</code> responses to 15+ known AI crawler groups (GPTBot, ClaudeBot, Bytespider, CCBot, Google-Extended, etc.).
+            </p>
+            <p>
+              <strong>Action:</strong> Go to <code>Bot Shield ➔ Rules &amp; Policies ➔ AI Crawler Rules</code>. Verify the AI providers you want to block are toggled ON (green). Leave Core Search Engines alone.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Start Pro in "Monitor Mode" (Do Not Enforce Yet!)</div>
+            <p>
+              If using Bot Traffic Shield Pro, resist the urge to turn on aggressive blocking immediately. Pro defaults to <strong>Monitor Mode</strong>, which passively scores every visitor from 0 to 100 without blocking a single request.
+            </p>
+            <p>
+              <strong>Action:</strong> In <code>Bot Shield ➔ Bot Detection</code>, ensure <strong>Mode</strong> is set to <code>Monitor (Log Only)</code>. Keep this active for <strong>3 to 7 days</strong> so the plugin learns your site's normal traffic patterns.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 3: Review Analytics &amp; Identify Top Scrapers</div>
+            <p>
+              After 48–72 hours, review the <strong>Analytics &amp; Reports</strong> tab. Look at your traffic breakdown:
+            </p>
+            <ul>
+              <li><strong>Human Traffic:</strong> Scores typically 0–35.</li>
+              <li><strong>Known Search Engines:</strong> Recognized automatically and whitelisted.</li>
+              <li><strong>Aggressive Scrapers:</strong> High request velocity, missing browser headers, scores 75–100.</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 4: Switch to "Enforce Mode" with Progressive Escalation</div>
+            <p>
+              Once you've confirmed that real humans have low scores and scrapers have high scores, activate enforcement:
+            </p>
+            <ul>
+              <li><strong>Challenge Threshold (Default: 70):</strong> Visitors with suspicious scores (70–89) get a transparent JavaScript browser check. Real browsers pass seamlessly in 200ms; dumb scripts fail.</li>
+              <li><strong>Block Threshold (Default: 90):</strong> Visitors with confirmed bot scores (90+) and high confidence are blocked with HTTP 403.</li>
+              <li><strong>Exclude Logged-In Users (Enabled):</strong> Ensures WordPress administrators and logged-in customers are never challenged or blocked.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Flow -->
+      <section id="architecture">
+        <h2>🏗️ How Bot Traffic Shield Processes Every Request</h2>
+        <p>Understanding the internal order of operations gives you complete mastery over why a visitor is allowed, challenged, or blocked.</p>
+
+        <div class="flow-diagram">
+          <div class="flow-step">
+            1. Incoming Request<br /><small style="color:var(--text-subtle);">User-Agent &amp; IP</small>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step" style="border-color:var(--color-success);color:var(--color-success-dark);background:var(--color-success-light);">
+            2. Core SEO Whitelist<br /><small>Google, Bing, Yahoo</small>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step" style="border-color:var(--color-pro);color:var(--color-pro);background:var(--color-pro-light);">
+            3. IP Allow/Block List<br /><small>IPv4 / IPv6 Bans</small>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step" style="border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-light);">
+            4. AI Crawler Check<br /><small>Free &amp; Pro Signatures</small>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step">
+            5. Behavioral Bot Score<br /><small>Velocity, Headers, 404s</small>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-step" style="font-weight:700;">
+            6. Decision<br /><small>Allow / 429 / Challenge / 403</small>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <h4>Fast-Exit Performance Principle</h4>
+            <p>
+              If a request matches the Core Search Engine Whitelist (Googlebot/Bingbot) or is from a logged-in administrator, the plugin exits immediately. Zero heavy database queries or behavioral scoring runs, preserving your server response time (TTFB).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Free vs Pro Matrix -->
+      <section id="free-vs-pro">
+        <h2>⚖️ Free vs Pro Feature Comparison</h2>
+        <p>A transparent breakdown of features across both versions.</p>
+
+        <div class="table-container">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Free Version (v2.1.1)</th>
+                <th>Pro Edition (v2.0.1)</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI Crawler Blocking</strong></td>
+                <td><span class="badge badge-free">15+ Groups</span> User-Agent based</td>
+                <td><span class="badge badge-pro">50+ Providers</span> + Central Cloud Sync</td>
+                <td>Content creators &amp; bloggers</td>
+              </tr>
+              <tr>
+                <td><strong>Behavioral Bot Detection</strong></td>
+                <td>Not included</td>
+                <td><span class="badge badge-pro">Included</span> 0–100 Multi-signal score</td>
+                <td>Stops disguised scrapers</td>
+              </tr>
+              <tr>
+                <td><strong>Search Engine Protection</strong></td>
+                <td><span class="badge badge-free">Hard Whitelist</span> Google/Bing/Yahoo</td>
+                <td><span class="badge badge-pro">Fake Bot Verification</span> (DNS checks)</td>
+                <td>SEO protection</td>
+              </tr>
+              <tr>
+                <td><strong>Rate Limiting (Req/min)</strong></td>
+                <td>Not included</td>
+                <td><span class="badge badge-pro">Multi-Tier Limits</span> Burst + 429 Throttle</td>
+                <td>E-commerce &amp; APIs</td>
+              </tr>
+              <tr>
+                <td><strong>IP Management &amp; Bans</strong></td>
+                <td>Custom User-Agent blocklist only</td>
+                <td><span class="badge badge-pro">Expiring Bans</span> (10m, 1h, 24h, 7d, perm)</td>
+                <td>DDoS &amp; brute-force defense</td>
+              </tr>
+              <tr>
+                <td><strong>Explainability Reference</strong></td>
+                <td>Basic log entry</td>
+                <td><span class="badge badge-pro">"Why was this blocked?"</span> Codes</td>
+                <td>Instant false-positive resolution</td>
+              </tr>
+              <tr>
+                <td><strong>Alerts &amp; Notifications</strong></td>
+                <td>Admin toolbar counter</td>
+                <td><span class="badge badge-pro">Slack, Discord, Telegram, Email</span></td>
+                <td>DevOps &amp; Agencies</td>
+              </tr>
+              <tr>
+                <td><strong>Safe Learning Mode</strong></td>
+                <td>Not included</td>
+                <td><span class="badge badge-pro">7-Day Passive Baseline</span></td>
+                <td>Zero-risk onboarding</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FREE VERSION REFERENCE -->
+      <section id="free-features">
+        <h2 style="border-left: 4px solid var(--color-success); padding-left: 0.75rem;">Free Version Complete Reference</h2>
+        <p>Everything you need to know to configure the free plugin available on WordPress.org.</p>
+
+        <!-- Sub: Dashboard -->
+        <div id="free-dashboard">
+          <h3>1. Dashboard &amp; KPI Cards</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Dashboard</code>.</p>
+          
+          <div class="docs-img-box">
+            <img src="../assets/images/screenshot-1.png" alt="Bot Traffic Shield Free Dashboard" onerror="this.src='https://ps.w.org/bot-traffic-shield/assets/screenshot-1.png';" />
+            <div class="docs-img-caption">Figure 1: Interactive Chart.js analytics with 7/14/30 day filters and KPI metric cards.</div>
+          </div>
+
+          <div class="table-container">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>KPI Card</th>
+                  <th>Data Source</th>
+                  <th>How to Interpret</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Blocked</strong></td>
+                  <td>Lifetime count from <code>btsld_blocked_count</code></td>
+                  <td>Total crawler requests successfully stopped since installation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Blocked Today</strong></td>
+                  <td>Daily aggregated stats for current UTC day</td>
+                  <td>Real-time daily scraper volume. Spikes indicate an active crawl cycle.</td>
+                </tr>
+                <tr>
+                  <td><strong>Active AI Filters</strong></td>
+                  <td>Toggled rules under AI Crawler Rules</td>
+                  <td>Shows how many AI providers are currently being shielded.</td>
+                </tr>
+                <tr>
+                  <td><strong>Top Scraper</strong></td>
+                  <td>Highest frequency crawler signature</td>
+                  <td>Identifies the primary AI company harvesting your content (e.g. GPTBot or Bytespider).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub: General Settings -->
+        <div id="free-general-settings">
+          <h3>2. General Settings Configuration</h3>
+          <p>Located under the <strong>General Settings</strong> tab in the Dashboard.</p>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Shield Status (`enabled`)</span>
+              <div class="param-badges">
+                <span class="param-type">Toggle</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>1 (Enabled)</strong> | Recommended: <strong>1</strong></div>
+            <p>Master kill-switch for all bot blocking rules. When turned OFF, Bot Traffic Shield passes all incoming traffic without blocking or modifying headers.</p>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Activity Logging (`log_blocked_bots`)</span>
+              <div class="param-badges">
+                <span class="param-type">Toggle</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>1 (Enabled)</strong> | Recommended: <strong>1</strong></div>
+            <p>Controls whether blocked crawler attempts are recorded to power the Chart.js visual dashboard and admin bar count. Keep this ON to see your traffic charts.</p>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Activity Log Records (`activity_log_enabled`)</span>
+              <div class="param-badges">
+                <span class="param-type">Toggle</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>1 (Enabled)</strong> | Recommended: <strong>1</strong></div>
+            <p>Stores detailed request logs (IP, User-Agent, Date/Time, and Bot Name) in the Activity Log tab. Turn OFF on very low-resource shared hosting if database storage is tight.</p>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Maximum Activity Log Entries (`log_max_entries`)</span>
+              <div class="param-badges">
+                <span class="param-type">Number (1–10,000)</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>1,000</strong> | Recommended: <strong>1,000 – 2,500</strong></div>
+            <p>Automatically prunes the oldest log records when this limit is reached, ensuring your WordPress database table never grows uncontrollably.</p>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Admin Bar Menu (`admin_bar_enabled`)</span>
+              <div class="param-badges">
+                <span class="param-type">Toggle</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>1 (Enabled)</strong> | Recommended: <strong>1</strong></div>
+            <p>Displays a live "Blocked Today" badge directly in the top WordPress admin bar for administrators, with quick jump links to settings and logs.</p>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Custom Blocklist (`custom_user_agents`)</span>
+              <div class="param-badges">
+                <span class="param-type">Textarea</span>
+                <span class="badge badge-free">FREE</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>Empty</strong></div>
+            <p>Add custom scrapers, spam bots, or tool user-agents you wish to block, one per line. Partial matching is supported (case-insensitive).</p>
+            <div class="code-wrapper">
+              <div class="code-header">Example Custom User-Agents</div>
+              <pre class="code-pre"><code># Block generic Python and Scrapy harvesters
+Scrapy
+Python-urllib
+aiohttp
+Wget
+# Block specific commercial SEO tools
+AhrefsBot
+SemrushBot
+MJ12bot</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: AI Crawler Rules -->
+        <div id="free-ai-rules">
+          <h3>3. Granular AI Crawler Rules</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Rules &amp; Policies ➔ AI Crawler Rules</code>.</p>
+          <p>
+            Bot Traffic Shield gives you granular control over 15+ individual AI providers. If you want to allow Perplexity AI for AI search traffic, but block OpenAI and ByteDance from training models on your articles, simply toggle them individually.
+          </p>
+
+          <div class="table-container">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>User-Agent Signatures Blocked</th>
+                  <th>Crawler Purpose</th>
+                  <th>Recommended Setting</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OpenAI</strong></td>
+                  <td><code>GPTBot</code>, <code>ChatGPT-User</code></td>
+                  <td>Model training &amp; live browsing</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Anthropic</strong></td>
+                  <td><code>ClaudeBot</code>, <code>Claude-Web</code>, <code>anthropic-ai</code></td>
+                  <td>Claude model training &amp; search</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Google Gemini</strong></td>
+                  <td><code>Google-Extended</code></td>
+                  <td>Gemini model training (Googlebot is untouched!)</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>ByteDance</strong></td>
+                  <td><code>Bytespider</code></td>
+                  <td>TikTok AI training (extremely aggressive crawler)</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Meta / Facebook</strong></td>
+                  <td><code>FacebookBot</code>, <code>Meta-ExternalAgent</code></td>
+                  <td>Llama model training</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Apple AI</strong></td>
+                  <td><code>Applebot-Extended</code></td>
+                  <td>Apple Intelligence training (Siri search untouched!)</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Perplexity AI</strong></td>
+                  <td><code>PerplexityBot</code></td>
+                  <td>AI conversational answer engine</td>
+                  <td><span class="badge badge-free">USER CHOICE</span> (Allow if you want Perplexity traffic)</td>
+                </tr>
+                <tr>
+                  <td><strong>Common Crawl</strong></td>
+                  <td><code>CCBot</code></td>
+                  <td>Public web scrap dataset used by open AI models</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Amazon</strong></td>
+                  <td><code>Amazonbot</code></td>
+                  <td>Amazon Alexa &amp; Bedrock AI crawlers</td>
+                  <td><span class="badge badge-core">BLOCK (ON)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub: Search Engine Rules -->
+        <div id="free-search-engines">
+          <h3>4. SEO &amp; Search Engine Rules (v1.0.6+)</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Rules &amp; Policies ➔ Search Engine Rules</code>.</p>
+          
+          <div class="callout callout-tip">
+            <div class="callout-icon">⭐</div>
+            <div class="callout-body">
+              <h4>The Two-Tier Architecture</h4>
+              <p>
+                <strong>Tier 1: Core Search Engines (Google, Bing, Yahoo)</strong> — Always protected. Never blocked. No toggles exist so users cannot accidentally delist their site from Google.
+                <br /><br />
+                <strong>Tier 2: Regional &amp; Specialized Search Crawlers (Baidu, Yandex, DuckDuckGo, Social Crawlers)</strong> — Allowed by default, but toggleable. If your business only serves North America or Europe, you can optionally block Baidu (China) or Yandex (Russia) to save significant server bandwidth.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout callout-warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-body">
+              <h4>Confirmation Warning Before Disabling</h4>
+              <p>
+                When you switch any regional search engine OFF, Bot Traffic Shield displays a confirmation popup: <em>“Disabling this crawler will block it from indexing your site — only do this if you do not need that traffic.”</em> Once confirmed, the crawler receives a 403 Forbidden status and an automatic <code>Disallow</code> rule in robots.txt.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: Activity Log -->
+        <div id="free-activity-log">
+          <h3>5. Activity Log &amp; CSV Export</h3>
+          <p>Located under the <strong>Activity Log</strong> tab in the Dashboard.</p>
+          <p>
+            Displays a paginated log (20 items per page) of every blocked crawler attempt with:
+          </p>
+          <ul>
+            <li><strong>Timestamp:</strong> Exact date and UTC time of the blocked request.</li>
+            <li><strong>Bot Name:</strong> Provider or crawler tag (e.g. <code>GPTBot</code>, <code>Bytespider</code>).</li>
+            <li><strong>IP Address:</strong> Originating IP address of the scraper.</li>
+            <li><strong>User-Agent:</strong> Full User-Agent header sent with the request.</li>
+          </ul>
+          <p>
+            <strong>CSV Export:</strong> Click <strong>Export CSV</strong> to download your log data. All exports include UTF-8 BOM encoding so they open flawlessly in Microsoft Excel, Google Sheets, or Apple Numbers without corrupted characters.
+          </p>
+        </div>
+
+        <!-- Sub: robots.txt -->
+        <div id="free-robots">
+          <h3>6. Dynamic robots.txt Synchronization</h3>
+          <p>
+            Bot Traffic Shield hooks directly into WordPress's virtual <code>do_robots</code> action. It automatically injects:
+          </p>
+          <ul>
+            <li><code>Disallow: /</code> directives for all active blocked AI providers.</li>
+            <li><code>Allow: /</code> directives for whitelisted search engines.</li>
+          </ul>
+          <p>
+            This provides <strong>dual-layer protection</strong>: polite bots that obey robots.txt never make content requests, while aggressive bots that ignore robots.txt are stopped immediately by the plugin's PHP firewall with a 403 response.
+          </p>
+        </div>
+      </section>
+
+      <!-- PRO ENTERPRISE INTELLIGENCE REFERENCE -->
+      <section id="pro-features">
+        <h2 style="border-left: 4px solid var(--color-pro); padding-left: 0.75rem;">Pro Enterprise Intelligence Reference</h2>
+        <p class="docs-lead">
+          Bot Traffic Shield Pro extends the free plugin with behavioral heuristics, rate limiting, IP management, explainability codes, and edge integrations.
+        </p>
+
+        <!-- Sub: Smart Bot Detection -->
+        <div id="smart-bot-detection">
+          <h3>1. Smart Bot Detection &amp; Heuristic Bot Scoring</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Bot Detection</code>.</p>
+          <p>
+            Sophisticated automated scrapers easily forge their User-Agent headers to look like Chrome or Safari on Windows or Mac. Smart Bot Detection solves this by analyzing multiple behavioral signals to assign every visitor a <strong>Bot Score (0–100)</strong>:
+          </p>
+
+          <div class="score-spectrum-bar"></div>
+          <div class="score-markers">
+            <span>0 (Human)</span>
+            <span>40 (Log Threshold)</span>
+            <span>70 (Challenge Threshold)</span>
+            <span>90 (Block Threshold)</span>
+            <span>100 (Bot)</span>
+          </div>
+
+          <h4 style="margin-top: 1.5rem;">Signals Evaluated:</h4>
+          <ul>
+            <li><strong>Missing Browser Headers:</strong> Real browsers always send <code>Accept-Language</code>, <code>Accept-Encoding</code>, and <code>Sec-CH-UA</code> headers. Raw Python, curl, and scraper libraries usually omit them.</li>
+            <li><strong>Request Velocity &amp; Burst Rate:</strong> Humans click a page every 10–60 seconds. Bots hit 15–50 pages in 5 seconds.</li>
+            <li><strong>Sequential Crawling:</strong> Accessing consecutive database IDs (e.g. <code>/product/101</code>, <code>/product/102</code>) without human browsing intervals.</li>
+            <li><strong>Cookie &amp; Session Support:</strong> Real browsers maintain session cookies; scraper scripts frequently fail to store or return cookies.</li>
+            <li><strong>Repeated 404 Patterns:</strong> Rapid requests for non-existent exploit paths (<code>wp-config.php.bak</code>, <code>.env</code>) or missing image assets.</li>
+          </ul>
+
+          <div class="table-container">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Score Range</th>
+                  <th>Classification</th>
+                  <th>Confidence</th>
+                  <th>Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>0 – 39</strong></td>
+                  <td>Human Visitor</td>
+                  <td>High</td>
+                  <td><span class="badge badge-free">ALLOW</span> Normal browsing</td>
+                </tr>
+                <tr>
+                  <td><strong>40 – 69</strong></td>
+                  <td>Automated / Suspicious</td>
+                  <td>Medium</td>
+                  <td><span class="badge badge-new">LOG ONLY</span> Monitor in dashboard</td>
+                </tr>
+                <tr>
+                  <td><strong>70 – 89</strong></td>
+                  <td>Likely Scraper / Bot</td>
+                  <td>Medium / High</td>
+                  <td><span class="badge badge-core">CHALLENGE</span> JS check or Turnstile</td>
+                </tr>
+                <tr>
+                  <td><strong>90 – 100</strong></td>
+                  <td>Confirmed Malicious Bot</td>
+                  <td>High</td>
+                  <td><span class="badge badge-pro">BLOCK</span> 403 Forbidden</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub: Monitor vs Enforce -->
+        <div id="monitor-vs-enforce">
+          <h3>2. Monitor Mode vs. Enforce Mode</h3>
+          <p>Located in the <strong>Bot Detection</strong> settings panel.</p>
+
+          <div class="callout callout-warning">
+            <div class="callout-icon">🛡️</div>
+            <div class="callout-body">
+              <h4>The Golden Operational Guideline</h4>
+              <p>
+                <strong>Monitor Mode (Safe):</strong> The engine calculates the Bot Score, identifies suspicious patterns, and records full audit records, but <em>does not interfere with any visitor</em>. All visitors browse normally. Always run this for your first 3–7 days!
+                <br /><br />
+                <strong>Enforce Mode (Active):</strong> The engine challenges visitors exceeding the Challenge Threshold and blocks visitors exceeding the Block Threshold with High Confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: Why Was This Blocked? -->
+        <div id="why-blocked">
+          <h3>3. "Why Was This Blocked?" (Explainability System)</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Bot Detection ➔ Why Was This Blocked?</code></p>
+          <p>
+            When a visitor or crawler is blocked in Enforce Mode, Bot Traffic Shield generates a unique audit reference code (e.g. <code>BTS-9410-UA</code>) on the 403 Forbidden page.
+          </p>
+          <p>
+            As the site administrator, you never have to guess why a request was rejected. Enter the reference code into the search box to view:
+          </p>
+          <ul>
+            <li>Exact visitor IP and timestamp</li>
+            <li>Full User-Agent and request headers</li>
+            <li>Individual score weights for each triggered signal</li>
+            <li>1-click actions: Whitelist IP, Create Path Exemption, or Retain Ban</li>
+          </ul>
+
+          <!-- Interactive Simulator Widget -->
+          <div class="lookup-simulator">
+            <h4 style="margin-top:0;display:flex;align-items:center;gap:0.5rem;">
+              <span>🧪</span> Try the "Why Was This Blocked?" Simulator
+            </h4>
+            <p style="font-size:0.88rem;color:var(--text-subtle);">
+              Click a sample reference code below to see how Bot Traffic Shield decodes real blocks:
+            </p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+              <button class="btn-preset sample-code-badge" data-code="BTS-9410-UA" style="font-family:monospace;font-size:0.8rem;">BTS-9410-UA (Scrapy Scraper)</button>
+              <button class="btn-preset sample-code-badge" data-code="BTS-7721-BURST" style="font-family:monospace;font-size:0.8rem;">BTS-7721-BURST (Burst Shopper)</button>
+              <button class="btn-preset sample-code-badge" data-code="BTS-8834-SEQ404" style="font-family:monospace;font-size:0.8rem;">BTS-8834-SEQ404 (Attack Scanner)</button>
+            </div>
+            <div class="lookup-input-group">
+              <input type="text" class="lookup-input" id="simulator-input" placeholder="Enter reference code (e.g. BTS-9410-UA)" value="BTS-9410-UA" />
+              <button class="lookup-btn" id="simulator-btn">Inspect Audit Code</button>
+            </div>
+            <div class="lookup-result-card" id="simulator-result"></div>
+          </div>
+        </div>
+
+        <!-- Sub: Unknown Bot Discovery -->
+        <div id="unknown-bots">
+          <h3>4. Unknown Bot Discovery</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Bot Detection ➔ Unknown Bots</code>.</p>
+          <p>
+            Rogue scrapers don't announce themselves with "GPTBot" in their User-Agent. Unknown Bot Discovery surfaces unlisted crawlers using headless Chrome, Puppeteer, or custom scripts based on crawl intervals (e.g. exactly 0.8 seconds between requests) and sequential deep-linking.
+          </p>
+          <p>
+            With one click, you can:
+          </p>
+          <ul>
+            <li><strong>Block:</strong> Add to IP blocklist or custom User-Agent blocklist.</li>
+            <li><strong>Rate Limit:</strong> Throttle request rate to 20 requests/minute.</li>
+            <li><strong>Allow:</strong> Whitelist if you identify it as a legitimate external partner tool.</li>
+          </ul>
+        </div>
+
+        <!-- Sub: Multi-Tier Rate Limiting -->
+        <div id="rate-limiting">
+          <h3>5. Multi-Tier Rate Limiting &amp; Burst Protection</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Traffic Control ➔ Rate Limiting</code>.</p>
+          <p>
+            Why choose only between Allow and Block? Rate limiting lets search engines and curious crawlers inspect your site without overloading your database or consuming excessive bandwidth.
+          </p>
+
+          <div class="table-container">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Rate Limiting Parameter</th>
+                  <th>Default Value</th>
+                  <th>Recommended Value</th>
+                  <th>Impact / Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ip_per_minute</code></td>
+                  <td>100</td>
+                  <td>80 – 120</td>
+                  <td>Maximum requests per minute allowed from a single IP address.</td>
+                </tr>
+                <tr>
+                  <td><code>bot_per_minute</code></td>
+                  <td>60</td>
+                  <td>40 – 60</td>
+                  <td>Maximum requests per minute allowed for identified bots.</td>
+                </tr>
+                <tr>
+                  <td><code>burst_requests</code></td>
+                  <td>30</td>
+                  <td>25 – 35</td>
+                  <td>Maximum rapid requests allowed within the burst window.</td>
+                </tr>
+                <tr>
+                  <td><code>burst_window</code></td>
+                  <td>10 sec</td>
+                  <td>10 sec</td>
+                  <td>Timespan evaluated for sudden traffic floods.</td>
+                </tr>
+                <tr>
+                  <td><code>cooldown_seconds</code></td>
+                  <td>60 sec</td>
+                  <td>60 – 120 sec</td>
+                  <td>Cooldown duration returning HTTP 429 with <code>Retry-After</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>block_after_violations</code></td>
+                  <td>3</td>
+                  <td>3 violations</td>
+                  <td>Repeated rate violations result in a temporary 1-hour IP block.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-icon">⚡</div>
+            <div class="callout-body">
+              <h4>Clean HTTP 429 Responses</h4>
+              <p>
+                When a crawler exceeds the rate limit, Bot Traffic Shield issues a standards-compliant <code>HTTP 429 Too Many Requests</code> with a <code>Retry-After: 60</code> header. Well-behaved crawlers back off automatically without polluting your error logs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: IP Management -->
+        <div id="ip-management">
+          <h3>6. IP Management &amp; Timed Expiring Bans</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Traffic Control ➔ IP Management</code>.</p>
+          <p>
+            Manage individual IPv4 and IPv6 addresses with automated expiration timers. Unlike static blocklists that grow endlessly and slow down your server, Bot Traffic Shield automatically removes expired bans:
+          </p>
+          <ul>
+            <li><strong>10 Minutes:</strong> For sudden burst spikers.</li>
+            <li><strong>1 Hour:</strong> Standard penalty for rate limit violators.</li>
+            <li><strong>24 Hours:</strong> For repeated suspicious scraping patterns.</li>
+            <li><strong>7 Days:</strong> For persistent vulnerability scanners.</li>
+            <li><strong>Permanent:</strong> For confirmed malicious botnets.</li>
+          </ul>
+        </div>
+
+        <!-- Sub: Fake Search Bot Detection -->
+        <div id="fake-bots">
+          <h3>7. Fake Search Engine Bot Detection (Reverse &amp; Forward DNS)</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Rules &amp; Policies ➔ Fake Bot Verification</code>.</p>
+          
+          <div class="callout callout-danger">
+            <div class="callout-icon">🚨</div>
+            <div class="callout-body">
+              <h4>The "Googlebot Spoofing" Vulnerability</h4>
+              <p>
+                Many scrapers send <code>User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)</code> hoping naive plugins will whitelist them automatically. Pro verifies claimed search engines using official DNS lookups:
+              </p>
+              <ol style="margin-top:0.5rem;margin-bottom:0;">
+                <li>Performs a Reverse DNS lookup on the visitor's IP address.</li>
+                <li>Verifies the hostname ends in <code>.googlebot.com</code>, <code>.google.com</code>, or <code>.search.msn.com</code>.</li>
+                <li>Performs a Forward DNS lookup to ensure the IP resolves back to the same address.</li>
+              </ol>
+            </div>
+          </div>
+
+          <p>Real Googlebots receive a green <strong>Verified Real</strong> badge; impostors are instantly blocked with 403 Forbidden.</p>
+        </div>
+
+        <!-- Sub: Multi-Channel Alerts -->
+        <div id="alerts-anomalies">
+          <h3>8. Multi-Channel Instant Alerts &amp; Anomaly Detection</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Alerts &amp; Anomalies</code>.</p>
+          <p>
+            Get notified immediately when scraping surges happen without suffering alert fatigue. Supported channels:
+          </p>
+          <ul>
+            <li><strong>Email:</strong> Dispatches to site admin or custom recipients.</li>
+            <li><strong>Slack:</strong> Formatted card notifications via Incoming Webhook.</li>
+            <li><strong>Discord:</strong> Embedded alerts with Bot Score and IP metadata.</li>
+            <li><strong>Telegram:</strong> Direct alerts to your channel or private bot.</li>
+            <li><strong>Custom Webhook:</strong> Raw JSON payload dispatch for custom SIEM systems.</li>
+          </ul>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Alert Anti-Spam Cooldown (`cooldown_seconds`)</span>
+              <div class="param-badges">
+                <span class="param-type">Number</span>
+                <span class="badge badge-pro">PRO</span>
+              </div>
+            </div>
+            <div class="param-default">Default: <strong>300 seconds (5 minutes)</strong> | Recommended: <strong>300 – 600s</strong></div>
+            <p>Prevents flooding your Slack channel or inbox if a scraper generates 1,000 hits in 2 minutes. Once fired, subsequent alerts of the same type are muted for the cooldown duration.</p>
+          </div>
+        </div>
+
+        <!-- Sub: Edge & Server Blocking -->
+        <div id="edge-server-blocking">
+          <h3>9. Cloudflare Edge &amp; Web Server Rule Generation</h3>
+          <p>Located at <code>WP Admin ➔ Bot Shield ➔ Protection &amp; Integrations</code>.</p>
+          <p>
+            <strong>WordPress Plugin vs. Edge Blocking:</strong> When a bot is blocked in PHP, WordPress still consumes 20–50MB of server memory to boot and render the 403 response. With Cloudflare Edge Integration:
+          </p>
+          <ul>
+            <li>Blocked IPs and AI rules synchronize directly with your Cloudflare WAF.</li>
+            <li>Requests are terminated at Cloudflare's edge before ever reaching your hosting server.</li>
+            <li>Apache <code>.htaccess</code>, LiteSpeed, and Nginx rules can be generated with automated syntax validation and rollback protection.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE PROFILE CALCULATOR -->
+      <section id="settings-calculator">
+        <h2>🎛️ Interactive Settings Profile Calculator</h2>
+        <p>
+          Select your site profile to get an instant, customized configuration blueprint tailored to your traffic volume and business model.
+        </p>
+
+        <div class="calculator-box">
+          <div class="calc-title">
+            <span>⚙️</span> Choose Your Website Profile:
+          </div>
+          <div class="calc-presets">
+            <button class="btn-preset active" data-profile="blog">📰 Content Blog / Magazine</button>
+            <button class="btn-preset" data-profile="ecommerce">🛒 WooCommerce / E-Commerce</button>
+            <button class="btn-preset" data-profile="publisher">🚀 High-Traffic Editorial</button>
+            <button class="btn-preset" data-profile="corporate">🏢 Corporate / B2B Lead Gen</button>
+            <button class="btn-preset" data-profile="membership">🔒 Membership / SaaS / LMS</button>
+          </div>
+
+          <div class="calc-output-grid" id="calc-output-grid">
+            <!-- Populated dynamically by docs.js -->
+          </div>
+
+          <div style="margin-top:1.25rem;text-align:right;">
+            <button class="btn-copy-code" id="btn-copy-preset" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.85rem;background:var(--color-primary);">
+              📋 Copy Profile Settings Blueprint
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITE SPECIFIC RECIPES -->
+      <section id="site-recipes">
+        <h2>📚 Site-Specific Implementation Recipes</h2>
+
+        <h3>Recipe A: Protecting a WooCommerce Store from Price Scraping</h3>
+        <p>
+          Competitors frequently run automated headless scripts to scrape catalog prices, monitor stock inventory levels, or probe checkout coupon codes.
+        </p>
+        <ol>
+          <li>Enable <strong>Bot Traffic Shield Pro</strong>.</li>
+          <li>Under <code>Traffic Control ➔ Rate Limiting</code>, set <strong>IP Limit</strong> to <code>80 req/min</code> and <strong>Bot Limit</strong> to <code>30 req/min</code>.</li>
+          <li>Add URL Rule for checkout and cart: <code>/cart/*</code>, <code>/checkout/*</code> ➔ Action: <strong>Challenge if score &gt; 65</strong>.</li>
+          <li>Under <code>Bot Detection</code>, ensure <strong>Exclude Logged-In Users</strong> is checked so real buyers never encounter checks.</li>
+        </ol>
+
+        <h3>Recipe B: News / Content Site (Protecting Original Articles)</h3>
+        <p>
+          Prevent AI companies from indexing full articles within minutes of publication:
+        </p>
+        <ol>
+          <li>Under <code>Rules &amp; Policies ➔ AI Crawler Rules</code>, toggle <strong>OpenAI</strong>, <strong>Anthropic</strong>, <strong>ByteDance</strong>, and <strong>Common Crawl</strong> to <strong>BLOCK</strong>.</li>
+          <li>Keep <strong>Core Search Engines (Google/Bing)</strong> active for SEO indexing.</li>
+          <li>Enable <strong>robots.txt Dynamic Sync</strong> so compliant AI spiders read <code>Disallow: /</code> immediately.</li>
+          <li>Set Rate Limiting to <code>100 req/min</code> to throttle rogue scrapers.</li>
+        </ol>
+      </section>
+
+      <!-- TROUBLESHOOTING & FAQ -->
+      <section id="troubleshooting">
+        <h2>🛠️ Troubleshooting &amp; Frequently Asked Questions</h2>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">❓</div>
+          <div class="callout-body">
+            <h4>Q: Could Bot Traffic Shield harm my Google search rankings?</h4>
+            <p>
+              <strong>No.</strong> Googlebot, Bingbot, and Yahoo are permanently hardcoded in the plugin's core whitelist. Allowed crawlers are evaluated <em>before</em> any blocking logic runs. In Pro, our Fake Search Bot engine also prevents spoofed bots from damaging your server while guaranteeing legitimate Google spiders full access.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-icon">❓</div>
+          <div class="callout-body">
+            <h4>Q: A customer or partner said they were blocked. How do I fix it in 30 seconds?</h4>
+            <p>
+              Ask the visitor for their <strong>Reference Code</strong> displayed on the 403 Forbidden page (e.g. <code>BTS-XXXX</code>). Open <code>Bot Shield ➔ Bot Detection ➔ Why Was This Blocked?</code> and paste the code. You will see the exact IP and the reason for the block. Click <strong>Whitelist IP</strong> or adjust the threshold with 1 click.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-icon">❓</div>
+          <div class="callout-body">
+            <h4>Q: How do I test my Rate Limiting settings without locking myself out?</h4>
+            <p>
+              Ensure <strong>Exclude Logged-In Users</strong> is enabled. As long as you are logged in to WordPress as an Administrator, the rate limiter ignores your session. To test as a visitor, open an Incognito browser window and rapidly refresh a page 35 times in 10 seconds to observe the HTTP 429 Retry-After response.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">❓</div>
+          <div class="callout-body">
+            <h4>Q: My site uses Cloudflare. Does Bot Traffic Shield see real visitor IPs?</h4>
+            <p>
+              <strong>Yes.</strong> Bot Traffic Shield inspects <code>HTTP_CF_CONNECTING_IP</code> and <code>HTTP_X_FORWARDED_FOR</code> headers automatically, ensuring accurate IP identification rather than blocking Cloudflare proxy nodes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS GLOSSARY -->
+      <section id="settings-glossary">
+        <h2>📖 Settings Glossary &amp; Parameter Cheat Sheet</h2>
+        <p>Complete dictionary of all settings across Free and Pro plugins.</p>
+
+        <div class="table-container">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Setting Key</th>
+                <th>Plugin Version</th>
+                <th>Default</th>
+                <th>Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>enabled</code></td>
+                <td><span class="badge badge-free">FREE</span></td>
+                <td>1 (On)</td>
+                <td>Master shield status toggle.</td>
+              </tr>
+              <tr>
+                <td><code>log_blocked_bots</code></td>
+                <td><span class="badge badge-free">FREE</span></td>
+                <td>1 (On)</td>
+                <td>Enables daily stats aggregation for dashboard trend charts.</td>
+              </tr>
+              <tr>
+                <td><code>log_max_entries</code></td>
+                <td><span class="badge badge-free">FREE</span></td>
+                <td>1,000</td>
+                <td>Maximum recent blocked request log items to retain.</td>
+              </tr>
+              <tr>
+                <td><code>admin_bar_enabled</code></td>
+                <td><span class="badge badge-free">FREE</span></td>
+                <td>1 (On)</td>
+                <td>Toggles the live admin toolbar counter widget.</td>
+              </tr>
+              <tr>
+                <td><code>custom_user_agents</code></td>
+                <td><span class="badge badge-free">FREE</span></td>
+                <td>Empty</td>
+                <td>Custom line-by-line User-Agent strings to block.</td>
+              </tr>
+              <tr>
+                <td><code>mode</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td><code>monitor</code></td>
+                <td>Operating mode: <code>monitor</code> (passive) or <code>enforce</code> (active).</td>
+              </tr>
+              <tr>
+                <td><code>challenge_threshold</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>70</td>
+                <td>Bot Score (0–100) that triggers a transparent JavaScript browser check.</td>
+              </tr>
+              <tr>
+                <td><code>block_threshold</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>90</td>
+                <td>Bot Score (0–100) that triggers an HTTP 403 Forbidden block.</td>
+              </tr>
+              <tr>
+                <td><code>block_min_confidence</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td><code>high</code></td>
+                <td>Requires high scoring confidence before enforcing blocks, preventing false positives.</td>
+              </tr>
+              <tr>
+                <td><code>exclude_logged_in</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>1 (On)</td>
+                <td>Bypasses scoring and rate limits for logged-in WordPress users.</td>
+              </tr>
+              <tr>
+                <td><code>ip_per_minute</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>100</td>
+                <td>Rate limit ceiling per IP address per 60-second window.</td>
+              </tr>
+              <tr>
+                <td><code>burst_requests</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>30</td>
+                <td>Burst ceiling allowed within the 10-second burst window.</td>
+              </tr>
+              <tr>
+                <td><code>cooldown_seconds</code></td>
+                <td><span class="badge badge-pro">PRO</span></td>
+                <td>60</td>
+                <td>Duration of the HTTP 429 <code>Retry-After</code> throttle period.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Documentation Footer -->
+      <footer class="docs-footer">
+        <div>
+          &copy; 2026 Bot Traffic Shield. Developed by WP Satkhira. All rights reserved.
+        </div>
+        <div>
+          <a href="../bot-traffic-shield.html">Product Homepage</a> &bull;
+          <a href="https://wordpress.org/plugins/bot-traffic-shield/" target="_blank" rel="noopener">WordPress.org Plugin</a> &bull;
+          <a href="../bot-traffic-shield.html#pricing">Pro Licensing</a>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- Right Sidebar Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-nav">
+        <li class="toc-item"><a href="#introduction" class="toc-link active">Overview</a></li>
+        <li class="toc-item"><a href="#quickstart" class="toc-link">5-Min Mastery Guide</a></li>
+        <li class="toc-item"><a href="#architecture" class="toc-link">Request Execution Flow</a></li>
+        <li class="toc-item"><a href="#free-vs-pro" class="toc-link">Free vs Pro Comparison</a></li>
+        <li class="toc-item"><a href="#free-features" class="toc-link">Free Version Reference</a></li>
+        <li class="toc-item"><a href="#pro-features" class="toc-link">Pro Features Reference</a></li>
+        <li class="toc-item"><a href="#smart-bot-detection" class="toc-link" style="padding-left:1.25rem;">Smart Bot Scoring</a></li>
+        <li class="toc-item"><a href="#why-blocked" class="toc-link" style="padding-left:1.25rem;">"Why Was This Blocked?"</a></li>
+        <li class="toc-item"><a href="#rate-limiting" class="toc-link" style="padding-left:1.25rem;">Rate Limiting</a></li>
+        <li class="toc-item"><a href="#ip-management" class="toc-link" style="padding-left:1.25rem;">IP Management</a></li>
+        <li class="toc-item"><a href="#settings-calculator" class="toc-link">Settings Calculator</a></li>
+        <li class="toc-item"><a href="#site-recipes" class="toc-link">Site Recipes</a></li>
+        <li class="toc-item"><a href="#troubleshooting" class="toc-link">Troubleshooting &amp; FAQ</a></li>
+        <li class="toc-item"><a href="#settings-glossary" class="toc-link">Settings Glossary</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Search Modal Overlay (Cmd+K) -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop">
+    <div class="search-modal">
+      <div class="search-modal-input-wrap">
+        <input type="text" class="search-modal-input" id="search-modal-input" placeholder="Type setting, feature, or error code..." autocomplete="off" />
+      </div>
+      <div class="search-modal-results" id="search-modal-results">
+        <!-- Results rendered by docs.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- External Documentation Scripts -->
+  <script src="js/docs.js"></script>
+</body>
+</html>
